@@ -6,8 +6,7 @@ import { preloadImages } from './ui/preload';
 import { renderSelectScreen } from './ui/selectScreen';
 import { renderErrorScreen } from './ui/errorScreen';
 import type { Screen } from './ui/screen';
-import { createDollView } from './ui/dollView';
-import { defaultEquipped } from './state/equip';
+import { renderGameScreen } from './ui/gameScreen';
 
 async function boot() {
   const app = document.getElementById('app')!;
@@ -34,13 +33,7 @@ async function boot() {
     if (r.name === 'play') {
       const doll = data.dolls.find((d) => d.id === r.dollId);
       if (!doll) { location.replace('#/'); return; }
-      const div = document.createElement('div');
-      div.className = 'game-screen';
-      const dv = createDollView(doll, data.categories); // temporary: replaced by the real game screen in Task 13
-      dv.update(defaultEquipped(doll, data.categories));
-      div.append(dv.el);
-      app.replaceChildren(div);
-      current = { destroy: () => app.replaceChildren() };
+      current = renderGameScreen(app, { data, doll, storage, goHome: () => { location.hash = '#/'; } });
       return;
     }
     current = renderSelectScreen(app, data, (id) => { saveLastDoll(storage, id); location.hash = playHash(id); });

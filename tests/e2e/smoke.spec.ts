@@ -58,3 +58,142 @@ test('missing layer image is removed silently', async ({ page }) => {
   await expect(page.locator('img.layer')).toHaveCount(3);
   expect(errors).toEqual([]);
 });
+
+const tab = (page: Page, slot: string) => page.locator(`.tab[data-slot="${slot}"]`);
+const openWin = (page: Page) => page.locator('.window.open');
+const DEFAULT_LOOK = ['hair-long-straight', 'body', 'underwear', 'hair-long-straight'];
+
+test('2: ten tabs, five on each side', async ({ page }) => {
+  await openDoll(page);
+  await expect(page.locator('.tab-column.left .tab')).toHaveCount(5);
+  await expect(page.locator('.tab-column.right .tab')).toHaveCount(5);
+  for (const t of await page.locator('.tab').all()) await expect(t).toBeVisible();
+});
+
+test('3: hair window applies a new hair and it persists across reload', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'hair').click();
+  await expect(page.locator('.window[data-slot="hair"].open')).toBeVisible();
+  const before = await page.locator('img.layer[data-item^="hair-"]').first().getAttribute('src');
+  await openWin(page).locator('.arrow.next').click();
+  await expect(openWin(page).locator('.apply')).not.toHaveClass(/done/);
+  await openWin(page).locator('.apply').click();
+  await expect(openWin(page).locator('.apply')).toHaveClass(/done/);
+  await expect(page.locator('img.layer[data-item="hair-ponytail"]')).toHaveCount(2);
+  const after = await page.locator('img.layer[data-item^="hair-"]').first().getAttribute('src');
+  expect(after).not.toBe(before);
+  await page.reload();
+  await page.goto('/#/'); // a reload keeps the route; go back to the selection screen like a returning child would
+  await page.locator('.doll-card').first().click();
+  await expect(page.locator('img.layer[data-item="hair-ponytail"]')).toHaveCount(2);
+});
+
+test('browsing with arrows never changes the doll', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'dress').click();
+  await openWin(page).locator('.arrow.next').click();
+  await openWin(page).locator('.arrow.next').click();
+  expect(await layerItems(page)).toEqual(DEFAULT_LOOK);
+});
+
+test('4: a top takes off the dress', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'dress').click();
+  await openWin(page).locator('.arrow.next').click();
+  await openWin(page).locator('.apply').click();
+  await expect(page.locator('img.layer[data-item^="dress-"]')).toHaveCount(1);
+  await tab(page, 'top').click();
+  await openWin(page).locator('.arrow.next').click();
+  await openWin(page).locator('.apply').click();
+  await expect(page.locator('img.layer[data-item^="dress-"]')).toHaveCount(0);
+  await expect(page.locator('img.layer[data-item^="top-"]')).toHaveCount(1);
+});
+
+test('5: lipstick can be removed with NONE; hair has no NONE', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'lipstick').click();
+  await openWin(page).locator('.arrow.next').click();
+  await openWin(page).locator('.apply').click();
+  await expect(page.locator('img.layer[data-item="lipstick-red"]')).toHaveCount(1);
+  await openWin(page).locator('.arrow.prev').click();
+  await expect(openWin(page).locator('.preview .none-entry')).toBeVisible();
+  await openWin(page).locator('.apply').click();
+  await expect(page.locator('img.layer[data-item^="lipstick-"]')).toHaveCount(0);
+  await tab(page, 'hair').click();
+  await expect(page.locator('.window[data-slot="hair"].open')).toBeVisible();
+  for (let i = 0; i < 6; i++) {
+    await expect(page.locator('.window[data-slot="hair"] .none-entry')).toHaveCount(0);
+    await page.locator('.window[data-slot="hair"] .arrow.next').click();
+  }
+});
+
+test('6: only one window is open at a time', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'hair').click();
+  await tab(page, 'lipstick').click();
+  await expect(openWin(page)).toHaveCount(1);
+  await expect(openWin(page)).toHaveAttribute('data-slot', 'lipstick');
+});
+
+test('rapid tab taps converge on the last tab', async ({ page }) => {
+  await openDoll(page);
+  for (const s of ['hair', 'eyeshadow', 'hair', 'nails']) await tab(page, s).click({ delay: 0, noWaitAfter: true });
+  await page.waitForTimeout(450);
+  await expect(openWin(page)).toHaveCount(1);
+  await expect(openWin(page)).toHaveAttribute('data-slot', 'nails');
+  await expect(page.locator('.tab.active')).toHaveCount(1);
+  await expect(page.locator('.tab.active')).toHaveAttribute('data-slot', 'nails');
+});
+
+test('tapping the active tab or the doll closes the window', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'hair').click();
+  await expect(openWin(page)).toHaveCount(1);
+  await tab(page, 'hair').click();
+  await expect(openWin(page)).toHaveCount(0);
+  await tab(page, 'top').click();
+  await expect(openWin(page)).toHaveCount(1);
+  await page.locator('.doll').click();
+  await expect(openWin(page)).toHaveCount(0);
+  await expect(page.locator('.tab.active')).toHaveCount(0);
+});
+
+test('7: holding reset 2.1 s restores the default look', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'dress').click();
+  await openWin(page).locator('.arrow.next').click();
+  await openWin(page).locator('.apply').click();
+  await expect(page.locator('img.layer[data-item^="dress-"]')).toHaveCount(1);
+  await page.locator('.hold').hover();
+  await page.mouse.down();
+  await page.waitForTimeout(2100);
+  await page.mouse.up();
+  await expect(page.locator('img.layer')).toHaveCount(4);
+  expect(await layerItems(page)).toEqual(DEFAULT_LOOK);
+  await expect(openWin(page)).toHaveCount(0);
+});
+
+test('releasing reset before 2 s keeps the look', async ({ page }) => {
+  await openDoll(page);
+  await tab(page, 'dress').click();
+  await openWin(page).locator('.arrow.next').click();
+  await openWin(page).locator('.apply').click();
+  await page.locator('.hold').hover();
+  await page.mouse.down();
+  await page.waitForTimeout(1000);
+  await page.mouse.up();
+  await page.waitForTimeout(1300);
+  await expect(page.locator('img.layer[data-item^="dress-"]')).toHaveCount(1);
+});
+
+test('8: home returns to selection; small viewport scrolls', async ({ page }) => {
+  await openDoll(page);
+  await page.locator('.btn-home').click();
+  await expect(page.locator('.doll-card')).toHaveCount(2);
+  await page.setViewportSize({ width: 800, height: 600 });
+  const scrolls = await page.evaluate(() => {
+    const el = document.scrollingElement!;
+    return el.scrollWidth > innerWidth && el.scrollHeight > innerHeight;
+  });
+  expect(scrolls).toBe(true);
+});
