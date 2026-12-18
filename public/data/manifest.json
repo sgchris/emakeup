@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "categories": "data/categories.json",
+  "dolls": [
+    { "id": "doll-light", "file": "data/dolls/doll-light.json" },
+    { "id": "doll-tan", "file": "data/dolls/doll-tan.json" }
+  ]
+}
