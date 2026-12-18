@@ -42,7 +42,7 @@ Create ONE full-body character image of an original fashion-doll girl for a chil
 Art style (must be identical in every image of this doll): glossy semi-3D cartoon fashion-doll illustration, smooth soft shading, saturated candy colours, clean crisp edges, small shiny highlights, cute and cheerful, made for a 4-year-old girl. No outlines glow, no blur, no film grain, no realism.
 
 CHARACTER: Bratz-inspired but an ORIGINAL character (do not copy any existing doll or brand). Big head (head about 1/4.5 of the total height), small slim body. Huge almond-shaped brown eyes with long curled lashes and glossy white highlights, thin arched eyebrows, small nose, full glossy natural-pink lips with a gentle happy smile, rosy cheeks, warm caramel-brown skin. Sweet, friendly and age-appropriate - NOT sexy. No eyeshadow, no lipstick colour beyond natural pink, no nail polish, no jewellery.
-HEAD: completely BALD, like a doll head before the wig is attached: smooth rounded scalp, ears visible, NO hair, NO headband, NO eyebrows missing (keep eyebrows).
+HEAD: completely BALD, like a doll head before the wig is attached: smooth rounded scalp, ears visible, NO hair, NO headband. Keep the eyebrows.
 OUTFIT (underwear only, plain colours): a plain WHITE tank top that covers the belly down to the hips, and plain LIGHT-GREY boxer shorts to mid-thigh. Nothing else.
 POSE: straight front view, perfectly symmetrical, head level and facing the camera. Standing straight, legs straight and a little apart, BARE feet side by side with toes pointing forward. Arms hanging slightly away from the body (about 15 degrees). Hands open and relaxed, fingers together pointing down, palms toward the thighs.
 FRAMING: whole body from top of head to bare feet, nothing cropped; top of head at about 4% from the top edge, soles at about 96%; body centred horizontally.
@@ -75,7 +75,7 @@ CONTENT: only the items - no doll, no mannequin, no hanger, no body parts (unles
 
 THE 5 ITEMS:
 1. Long, sleek, straight jet-black hair, side-swept fringe, falling past the shoulders to mid-chest, one tiny pink hair clip.
-2. High honey-blonde ponytail swinging out to the doll's right side of the head (image left side is fine for the doll's right), long curtain fringe framing the face, tied with a big pink scrunchie.
+2. High honey-blonde ponytail swinging out to the left side of the image, long curtain fringe framing the face, tied with a big pink scrunchie.
 3. Big, bouncy, voluminous dark-chocolate curly hair to the shoulders, one pink flower clip on the side.
 4. Two long bubblegum-pink pigtails hanging over the shoulders, short fringe, each tied with a yellow bow.
 5. Lavender-purple hair in two high space buns on top of the head with a short fringe and a small yellow star clip on each bun, loose strands at the sides.
