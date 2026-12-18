@@ -71,3 +71,47 @@ describe('generateArt foundation', () => {
     for (const f of fa) expect(fs.readFileSync(path.join(a, f)).equals(fs.readFileSync(path.join(b, f)))).toBe(true);
   });
 });
+
+import { CATALOG } from '../tools/generate-art/catalog';
+
+describe('catalog and drawers (hair, makeup, jewelry)', () => {
+  const count = (slot: string) => CATALOG.filter((c) => c.slot === slot).length;
+  it('CATALOG has 54 items: 6×hair, eyeshadow, lipstick, nails; 5×the rest', () => {
+    expect(CATALOG).toHaveLength(54);
+    for (const s of ['hair', 'eyeshadow', 'lipstick', 'nails']) expect(count(s)).toBe(6);
+    for (const s of ['bottom', 'top', 'dress', 'shoes', 'necklace', 'earrings']) expect(count(s)).toBe(5);
+  });
+  it('every hair item writes back and front files for both dolls', () => {
+    const root = generated();
+    for (const b of BODIES) for (const h of CATALOG.filter((c) => c.slot === 'hair')) {
+      for (const part of ['back', 'front']) {
+        expect(fs.existsSync(path.join(root, `assets/dolls/${b.id}/${h.id}-${part}.svg`))).toBe(true);
+      }
+    }
+  });
+  it('natural hair uses the doll hair colour', () => {
+    const svg = fs.readFileSync(path.join(generated(), 'assets/dolls/doll-tan/hair-bob-back.svg'), 'utf8');
+    expect(svg).toContain('#4a2c1e');
+  });
+  it('front hair never reaches below head.cy - 20', () => {
+    const root = generated();
+    for (const b of BODIES) for (const h of CATALOG.filter((c) => c.slot === 'hair')) {
+      const svg = fs.readFileSync(path.join(root, `assets/dolls/${b.id}/${h.id}-front.svg`), 'utf8');
+      const limit = b.head.cy - 20;
+      const ys: number[] = [];
+      for (const m of svg.matchAll(/<path [^>]*?d="([^"]+)"/g)) {
+        const nums = m[1]!.match(/-?\d+(\.\d+)?/g)!.map(Number);
+        for (let i = 1; i < nums.length; i += 2) ys.push(nums[i]!);
+      }
+      for (const m of svg.matchAll(/<circle [^>]*?cy="([^"]+)" r="([^"]+)"/g)) ys.push(Number(m[1]) + Number(m[2]));
+      expect(ys.length).toBeGreaterThan(0);
+      for (const y of ys) expect(y, `${b.id} ${h.id}`).toBeLessThanOrEqual(limit);
+    }
+  });
+  it('makeup and jewelry write one file per doll and item', () => {
+    const root = generated();
+    for (const b of BODIES) for (const c of CATALOG.filter((x) => ['eyeshadow', 'lipstick', 'nails', 'necklace', 'earrings'].includes(x.slot))) {
+      expect(fs.existsSync(path.join(root, `assets/dolls/${b.id}/${c.id}.svg`)), c.id).toBe(true);
+    }
+  });
+});
