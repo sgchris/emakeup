@@ -23,7 +23,7 @@ export const ICONS: Record<string, string> = {
   nails: wrap(`<rect x="16" y="28" width="32" height="28" rx="9"/><rect x="26" y="19" width="12" height="9"/><rect x="23" y="5" width="18" height="14" rx="3" ${solid}/>`),
   bottom: wrap(`<rect x="17" y="9" width="30" height="9" rx="2" ${solid}/><path d="M20 18 L8 55 H56 L44 18"/>`),
   top: wrap(`<path d="M22 9 L7 17 L13 30 L20 27 V55 H44 V27 L51 30 L57 17 L42 9 Q32 19 22 9 Z"/>`),
-  dress: wrap(`<path d="M24 7 V25 L10 57 H54 L40 25 V7"/><path d="M24 25 H40"/>`),
+  dress: wrap(`<path d="M24 8 H40 L38 28 L54 58 H10 L26 28 Z"/><circle cx="20" cy="11" r="6" ${solid}/><circle cx="44" cy="11" r="6" ${solid}/><path d="M26 28 H38"/>`),
   shoes: wrap(`<path d="M9 14 V40 Q9 48 17 48 H52 Q58 48 58 42 Q58 36 50 35 Q42 33 36 28 Q31 24 27 22 L17 14 Z"/><path d="M9 54 H58"/>`),
   necklace: wrap(beads(7, 5.5)),
   earrings: wrap(`<circle cx="32" cy="40" r="15"/><circle cx="32" cy="11" r="6" ${solid}/><path d="M32 17 V25"/>`),

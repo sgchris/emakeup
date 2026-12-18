@@ -197,3 +197,86 @@ test('8: home returns to selection; small viewport scrolls', async ({ page }) =>
   });
   expect(scrolls).toBe(true);
 });
+
+async function playSession(page: Page) {
+  await page.locator('.doll-card').first().click();
+  await expect(page.locator('.doll:not(.loading)')).toHaveCount(1);
+  for (const s of ['hair', 'top', 'earrings']) {
+    await tab(page, s).click();
+    await openWin(page).locator('.arrow.next').click();
+    await openWin(page).locator('.apply').click();
+  }
+  await page.locator('.hold').hover();
+  await page.mouse.down();
+  await page.waitForTimeout(2100);
+  await page.mouse.up();
+  await page.locator('.btn-home').click();
+  await expect(page.locator('.doll-card')).toHaveCount(2);
+}
+
+test('9: no requests to other origins', async ({ page }) => {
+  const urls: string[] = [];
+  page.on('request', (r) => urls.push(r.url()));
+  await fresh(page);
+  await playSession(page);
+  expect(urls.length).toBeGreaterThan(10);
+  for (const u of urls) expect(u.startsWith('http://localhost:4173/') || u.startsWith('data:'), u).toBe(true);
+});
+
+test('normal session logs no console errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  await fresh(page);
+  await playSession(page);
+  await page.waitForTimeout(500);
+  expect(errors).toEqual([]);
+});
+
+test('child safety: no links, context menu prevented, images not draggable', async ({ page }) => {
+  expect(await page.locator('a').count()).toBe(0);
+  await page.locator('.doll-card').first().click();
+  await expect(page.locator('.doll:not(.loading)')).toHaveCount(1);
+  expect(await page.locator('a').count()).toBe(0);
+  await tab(page, 'hair').click();
+  const notPrevented = await page.evaluate(() => document.querySelector('.doll')!.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })));
+  expect(notPrevented).toBe(false);
+  const draggable = await page.evaluate(() => [...document.querySelectorAll('img')].every((i) => i.getAttribute('draggable') === 'false'));
+  expect(draggable).toBe(true);
+});
+
+test('interactive controls are at least 56x56', async ({ page }) => {
+  const size = async (sel: string) => {
+    for (const el of await page.locator(sel).all()) {
+      const box = (await el.boundingBox())!;
+      expect(box.width, sel).toBeGreaterThanOrEqual(56);
+      expect(box.height, sel).toBeGreaterThanOrEqual(56);
+    }
+  };
+  await size('.doll-card');
+  await page.locator('.doll-card').first().click();
+  await expect(page.locator('.doll:not(.loading)')).toHaveCount(1);
+  await tab(page, 'hair').click();
+  await expect(page.locator('.window.open')).toBeVisible();
+  await page.waitForTimeout(400);
+  for (const sel of ['.tab', '.btn-home', '.btn-reset', '.window.open .arrow', '.window.open .apply']) await size(sel);
+});
+
+test('both dolls load with 54 items each', async ({ page }) => {
+  for (const id of ['doll-light', 'doll-tan']) {
+    await page.goto('/#/');
+    await page.locator(`.doll-card[data-doll-id="${id}"]`).click();
+    await expect(page.locator('.doll:not(.loading)')).toHaveCount(1);
+    let total = 0;
+    for (const t of await page.locator('.tab').all()) {
+      const slot = (await t.getAttribute('data-slot'))!;
+      total += await page.locator(`.window[data-slot="${slot}"] .dot`).count();
+      total -= await page.evaluate((s) => {
+        // the NONE entry is a dot but not an item: it exists for every optional category
+        const w = document.querySelector(`.window[data-slot="${s}"]`)!;
+        return w.dataset.slot === 'hair' ? 0 : 1;
+      }, slot);
+    }
+    expect(total, id).toBe(54);
+  }
+});
