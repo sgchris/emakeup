@@ -270,12 +270,8 @@ test('both dolls load with 54 items each', async ({ page }) => {
     let total = 0;
     for (const t of await page.locator('.tab').all()) {
       const slot = (await t.getAttribute('data-slot'))!;
-      total += await page.locator(`.window[data-slot="${slot}"] .dot`).count();
-      total -= await page.evaluate((s) => {
-        // the NONE entry is a dot but not an item: it exists for every optional category
-        const w = document.querySelector(`.window[data-slot="${s}"]`)!;
-        return w.dataset.slot === 'hair' ? 0 : 1;
-      }, slot);
+      // one dot per carousel entry; every optional category has an extra NONE entry (only hair is required)
+      total += (await page.locator(`.window[data-slot="${slot}"] .dot`).count()) - (slot === 'hair' ? 0 : 1);
     }
     expect(total, id).toBe(54);
   }
