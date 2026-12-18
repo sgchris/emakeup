@@ -1,0 +1,91 @@
+:root {
+  --pink: #FF7EB6;
+  --pink-light: #FFD1E6;
+  --lilac: #B79CFF;
+  --green: #3FCB86;
+  --white: #FFFFFF;
+  --ink: #5A3A6B;
+}
+
+html, body {
+  margin: 0;
+  min-width: 1024px;
+  min-height: 720px;
+  overflow: auto;
+  background: linear-gradient(180deg, #FFE3F1, #E8D9FF) fixed;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+}
+
+button { border: 0; padding: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+img { -webkit-user-drag: none; }
+
+.icon {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.pressable { transition: transform 100ms; }
+.pressable:active { transform: scale(.92); }
+
+/* ---------- selection screen ---------- */
+.select-screen {
+  min-width: 1024px;
+  min-height: 720px;
+  height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+}
+.doll-card {
+  width: 320px;
+  height: 440px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 32px;
+  border: 6px solid var(--pink-light);
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  transition: transform 120ms;
+  box-shadow: 0 8px 24px rgba(90, 58, 107, .18);
+}
+.doll-card:hover { transform: scale(1.04); }
+.doll-card:active { transform: scale(.97); }
+.doll-card img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- error screen (adult-facing) ---------- */
+.error-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font: 18px system-ui, sans-serif;
+  color: var(--ink);
+  user-select: text;
+  text-align: center;
+}
+.error-screen p { margin: 0; }
+.error-screen .error-detail { font-size: 14px; opacity: .8; max-width: 640px; word-break: break-word; }
+.error-screen .reload {
+  background: var(--pink); color: #fff; border-radius: 16px; padding: 14px 28px; font-size: 18px;
+  min-width: 56px; min-height: 56px;
+}
+
+/* ---------- game screen (filled in later tasks) ---------- */
+.game-screen { position: relative; min-height: 720px; height: 100vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable, .doll-card { transition: none; }
+}
