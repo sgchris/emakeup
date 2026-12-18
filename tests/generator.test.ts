@@ -115,3 +115,43 @@ describe('catalog and drawers (hair, makeup, jewelry)', () => {
     }
   });
 });
+
+import { validateDoll, validateCategories } from '../src/data/validate';
+
+describe('full generation (clothes, shoes, thumbs, portraits, doll JSON)', () => {
+  const dir = (id: string) => path.join(generated(), `assets/dolls/${id}`);
+  it('writes 60 part files, 54 thumbs and a portrait per doll', () => {
+    for (const b of BODIES) {
+      const top = fs.readdirSync(dir(b.id)).filter((f) => f.endsWith('.svg'));
+      const itemParts = top.filter((f) => !['body.svg', 'underwear.svg', 'portrait.svg'].includes(f));
+      expect(itemParts).toHaveLength(60);
+      expect(top).toEqual(expect.arrayContaining(['body.svg', 'underwear.svg', 'portrait.svg']));
+      expect(fs.readdirSync(path.join(dir(b.id), 'thumbs'))).toHaveLength(54);
+    }
+  });
+  it('thumbs are square 320 and portrait is 640x960', () => {
+    const t = fs.readFileSync(path.join(dir('doll-tan'), 'thumbs/dress-pink-princess.svg'), 'utf8');
+    expect(t).toContain('width="320" height="320"');
+    const p = fs.readFileSync(path.join(dir('doll-light'), 'portrait.svg'), 'utf8');
+    expect(p).toContain('width="640" height="960"');
+  });
+  it('doll JSON lists 54 items with correct z and excludes', () => {
+    const j = JSON.parse(fs.readFileSync(path.join(generated(), 'data/dolls/doll-light.json'), 'utf8'));
+    expect(j.items).toHaveLength(54);
+    const rainbow = j.items.find((i: any) => i.id === 'dress-rainbow');
+    expect(rainbow.excludes).toEqual(['top']);
+    expect(rainbow.parts[0].z).toBe(400);
+    expect(j.items.find((i: any) => i.id === 'top-striped').excludes).toEqual(['dress']);
+    expect(j.items.find((i: any) => i.id === 'hair-curly').parts.map((p: any) => p.z)).toEqual([10, 800]);
+    expect(j.items.find((i: any) => i.id === 'dress-pink-princess').name).toBe('Pink Princess Dress');
+  });
+  it('generated doll JSON passes validateDoll with zero issues', () => {
+    const cats = validateCategories(JSON.parse(fs.readFileSync('public/data/categories.json', 'utf8')), 'categories.json').value!;
+    for (const b of BODIES) {
+      const raw = JSON.parse(fs.readFileSync(path.join(generated(), `data/dolls/${b.id}.json`), 'utf8'));
+      const r = validateDoll(raw, `${b.id}.json`, b.id, cats);
+      expect(r.issues).toEqual([]);
+      expect(r.value?.items).toHaveLength(54);
+    }
+  });
+});

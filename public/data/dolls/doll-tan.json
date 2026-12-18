@@ -1,0 +1,827 @@
+{
+  "schemaVersion": 1,
+  "id": "doll-tan",
+  "name": "Tan doll",
+  "portrait": "assets/dolls/doll-tan/portrait.svg",
+  "canvas": {
+    "width": 600,
+    "height": 1200
+  },
+  "base": [
+    {
+      "id": "body",
+      "name": "Body",
+      "removable": false,
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/body.svg",
+          "z": 100
+        }
+      ]
+    },
+    {
+      "id": "underwear",
+      "name": "Underwear",
+      "removable": false,
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/underwear.svg",
+          "z": 110
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "hair": "hair-long-straight"
+  },
+  "focus": {
+    "hair": {
+      "x": 0.5,
+      "y": 0.14
+    },
+    "eyeshadow": {
+      "x": 0.5,
+      "y": 0.19
+    },
+    "lipstick": {
+      "x": 0.5,
+      "y": 0.24
+    },
+    "earrings": {
+      "x": 0.5,
+      "y": 0.21
+    },
+    "necklace": {
+      "x": 0.5,
+      "y": 0.33
+    },
+    "top": {
+      "x": 0.5,
+      "y": 0.42
+    },
+    "dress": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "bottom": {
+      "x": 0.5,
+      "y": 0.58
+    },
+    "nails": {
+      "x": 0.5,
+      "y": 0.55
+    },
+    "shoes": {
+      "x": 0.5,
+      "y": 0.94
+    }
+  },
+  "items": [
+    {
+      "id": "hair-long-straight",
+      "slot": "hair",
+      "name": "Long Straight Hair",
+      "thumb": "assets/dolls/doll-tan/thumbs/hair-long-straight.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/hair-long-straight-back.svg",
+          "z": 10
+        },
+        {
+          "src": "assets/dolls/doll-tan/hair-long-straight-front.svg",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-ponytail",
+      "slot": "hair",
+      "name": "Ponytail Hair",
+      "thumb": "assets/dolls/doll-tan/thumbs/hair-ponytail.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/hair-ponytail-back.svg",
+          "z": 10
+        },
+        {
+          "src": "assets/dolls/doll-tan/hair-ponytail-front.svg",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-pigtails",
+      "slot": "hair",
+      "name": "Pigtails Hair",
+      "thumb": "assets/dolls/doll-tan/thumbs/hair-pigtails.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/hair-pigtails-back.svg",
+          "z": 10
+        },
+        {
+          "src": "assets/dolls/doll-tan/hair-pigtails-front.svg",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-bob",
+      "slot": "hair",
+      "name": "Bob Hair",
+      "thumb": "assets/dolls/doll-tan/thumbs/hair-bob.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/hair-bob-back.svg",
+          "z": 10
+        },
+        {
+          "src": "assets/dolls/doll-tan/hair-bob-front.svg",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-two-buns",
+      "slot": "hair",
+      "name": "Two Buns Hair",
+      "thumb": "assets/dolls/doll-tan/thumbs/hair-two-buns.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/hair-two-buns-back.svg",
+          "z": 10
+        },
+        {
+          "src": "assets/dolls/doll-tan/hair-two-buns-front.svg",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-curly",
+      "slot": "hair",
+      "name": "Curly Hair",
+      "thumb": "assets/dolls/doll-tan/thumbs/hair-curly.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/hair-curly-back.svg",
+          "z": 10
+        },
+        {
+          "src": "assets/dolls/doll-tan/hair-curly-front.svg",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-pink",
+      "slot": "eyeshadow",
+      "name": "Pink Eyeshadow",
+      "thumb": "assets/dolls/doll-tan/thumbs/eyeshadow-pink.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/eyeshadow-pink.svg",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-lilac",
+      "slot": "eyeshadow",
+      "name": "Lilac Eyeshadow",
+      "thumb": "assets/dolls/doll-tan/thumbs/eyeshadow-lilac.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/eyeshadow-lilac.svg",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-blue",
+      "slot": "eyeshadow",
+      "name": "Blue Eyeshadow",
+      "thumb": "assets/dolls/doll-tan/thumbs/eyeshadow-blue.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/eyeshadow-blue.svg",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-mint",
+      "slot": "eyeshadow",
+      "name": "Mint Eyeshadow",
+      "thumb": "assets/dolls/doll-tan/thumbs/eyeshadow-mint.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/eyeshadow-mint.svg",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-gold",
+      "slot": "eyeshadow",
+      "name": "Gold Eyeshadow",
+      "thumb": "assets/dolls/doll-tan/thumbs/eyeshadow-gold.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/eyeshadow-gold.svg",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-coral",
+      "slot": "eyeshadow",
+      "name": "Coral Eyeshadow",
+      "thumb": "assets/dolls/doll-tan/thumbs/eyeshadow-coral.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/eyeshadow-coral.svg",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-red",
+      "slot": "lipstick",
+      "name": "Red Lipstick",
+      "thumb": "assets/dolls/doll-tan/thumbs/lipstick-red.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/lipstick-red.svg",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-pink",
+      "slot": "lipstick",
+      "name": "Pink Lipstick",
+      "thumb": "assets/dolls/doll-tan/thumbs/lipstick-pink.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/lipstick-pink.svg",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-coral",
+      "slot": "lipstick",
+      "name": "Coral Lipstick",
+      "thumb": "assets/dolls/doll-tan/thumbs/lipstick-coral.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/lipstick-coral.svg",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-berry",
+      "slot": "lipstick",
+      "name": "Berry Lipstick",
+      "thumb": "assets/dolls/doll-tan/thumbs/lipstick-berry.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/lipstick-berry.svg",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-nude",
+      "slot": "lipstick",
+      "name": "Nude Lipstick",
+      "thumb": "assets/dolls/doll-tan/thumbs/lipstick-nude.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/lipstick-nude.svg",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-magenta",
+      "slot": "lipstick",
+      "name": "Magenta Lipstick",
+      "thumb": "assets/dolls/doll-tan/thumbs/lipstick-magenta.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/lipstick-magenta.svg",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-red",
+      "slot": "nails",
+      "name": "Red Nails",
+      "thumb": "assets/dolls/doll-tan/thumbs/nails-red.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/nails-red.svg",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-pink",
+      "slot": "nails",
+      "name": "Pink Nails",
+      "thumb": "assets/dolls/doll-tan/thumbs/nails-pink.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/nails-pink.svg",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-blue",
+      "slot": "nails",
+      "name": "Blue Nails",
+      "thumb": "assets/dolls/doll-tan/thumbs/nails-blue.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/nails-blue.svg",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-silver-glitter",
+      "slot": "nails",
+      "name": "Silver Glitter Nails",
+      "thumb": "assets/dolls/doll-tan/thumbs/nails-silver-glitter.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/nails-silver-glitter.svg",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-purple",
+      "slot": "nails",
+      "name": "Purple Nails",
+      "thumb": "assets/dolls/doll-tan/thumbs/nails-purple.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/nails-purple.svg",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-yellow",
+      "slot": "nails",
+      "name": "Yellow Nails",
+      "thumb": "assets/dolls/doll-tan/thumbs/nails-yellow.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/nails-yellow.svg",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-blue-jeans",
+      "slot": "bottom",
+      "name": "Blue Jeans Bottom",
+      "thumb": "assets/dolls/doll-tan/thumbs/bottom-blue-jeans.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/bottom-blue-jeans.svg",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-pink-skirt",
+      "slot": "bottom",
+      "name": "Pink Skirt Bottom",
+      "thumb": "assets/dolls/doll-tan/thumbs/bottom-pink-skirt.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/bottom-pink-skirt.svg",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-denim-shorts",
+      "slot": "bottom",
+      "name": "Denim Shorts Bottom",
+      "thumb": "assets/dolls/doll-tan/thumbs/bottom-denim-shorts.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/bottom-denim-shorts.svg",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-purple-leggings",
+      "slot": "bottom",
+      "name": "Purple Leggings Bottom",
+      "thumb": "assets/dolls/doll-tan/thumbs/bottom-purple-leggings.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/bottom-purple-leggings.svg",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-tutu",
+      "slot": "bottom",
+      "name": "Tutu Bottom",
+      "thumb": "assets/dolls/doll-tan/thumbs/bottom-tutu.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/bottom-tutu.svg",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "top-white-tee",
+      "slot": "top",
+      "name": "White Tee Top",
+      "thumb": "assets/dolls/doll-tan/thumbs/top-white-tee.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/top-white-tee.svg",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-pink-heart-tee",
+      "slot": "top",
+      "name": "Pink Heart Tee Top",
+      "thumb": "assets/dolls/doll-tan/thumbs/top-pink-heart-tee.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/top-pink-heart-tee.svg",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-striped",
+      "slot": "top",
+      "name": "Striped Top",
+      "thumb": "assets/dolls/doll-tan/thumbs/top-striped.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/top-striped.svg",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-yellow-hoodie",
+      "slot": "top",
+      "name": "Yellow Hoodie Top",
+      "thumb": "assets/dolls/doll-tan/thumbs/top-yellow-hoodie.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/top-yellow-hoodie.svg",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-lilac-cardigan",
+      "slot": "top",
+      "name": "Lilac Cardigan Top",
+      "thumb": "assets/dolls/doll-tan/thumbs/top-lilac-cardigan.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/top-lilac-cardigan.svg",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "dress-pink-princess",
+      "slot": "dress",
+      "name": "Pink Princess Dress",
+      "thumb": "assets/dolls/doll-tan/thumbs/dress-pink-princess.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/dress-pink-princess.svg",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-yellow-sundress",
+      "slot": "dress",
+      "name": "Yellow Sundress Dress",
+      "thumb": "assets/dolls/doll-tan/thumbs/dress-yellow-sundress.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/dress-yellow-sundress.svg",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-blue-party",
+      "slot": "dress",
+      "name": "Blue Party Dress",
+      "thumb": "assets/dolls/doll-tan/thumbs/dress-blue-party.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/dress-blue-party.svg",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-red-polka",
+      "slot": "dress",
+      "name": "Red Polka Dress",
+      "thumb": "assets/dolls/doll-tan/thumbs/dress-red-polka.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/dress-red-polka.svg",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-rainbow",
+      "slot": "dress",
+      "name": "Rainbow Dress",
+      "thumb": "assets/dolls/doll-tan/thumbs/dress-rainbow.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/dress-rainbow.svg",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "shoes-white-sneakers",
+      "slot": "shoes",
+      "name": "White Sneakers Shoes",
+      "thumb": "assets/dolls/doll-tan/thumbs/shoes-white-sneakers.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/shoes-white-sneakers.svg",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-pink-ballet",
+      "slot": "shoes",
+      "name": "Pink Ballet Shoes",
+      "thumb": "assets/dolls/doll-tan/thumbs/shoes-pink-ballet.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/shoes-pink-ballet.svg",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-red-mary-janes",
+      "slot": "shoes",
+      "name": "Red Mary Janes Shoes",
+      "thumb": "assets/dolls/doll-tan/thumbs/shoes-red-mary-janes.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/shoes-red-mary-janes.svg",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-brown-boots",
+      "slot": "shoes",
+      "name": "Brown Boots Shoes",
+      "thumb": "assets/dolls/doll-tan/thumbs/shoes-brown-boots.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/shoes-brown-boots.svg",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-silver-sandals",
+      "slot": "shoes",
+      "name": "Silver Sandals Shoes",
+      "thumb": "assets/dolls/doll-tan/thumbs/shoes-silver-sandals.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/shoes-silver-sandals.svg",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-pearls",
+      "slot": "necklace",
+      "name": "Pearls Necklace",
+      "thumb": "assets/dolls/doll-tan/thumbs/necklace-pearls.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/necklace-pearls.svg",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-gold-heart",
+      "slot": "necklace",
+      "name": "Gold Heart Necklace",
+      "thumb": "assets/dolls/doll-tan/thumbs/necklace-gold-heart.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/necklace-gold-heart.svg",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-star",
+      "slot": "necklace",
+      "name": "Star Necklace",
+      "thumb": "assets/dolls/doll-tan/thumbs/necklace-star.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/necklace-star.svg",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-rainbow-beads",
+      "slot": "necklace",
+      "name": "Rainbow Beads Necklace",
+      "thumb": "assets/dolls/doll-tan/thumbs/necklace-rainbow-beads.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/necklace-rainbow-beads.svg",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-flower",
+      "slot": "necklace",
+      "name": "Flower Necklace",
+      "thumb": "assets/dolls/doll-tan/thumbs/necklace-flower.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/necklace-flower.svg",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-pearl-studs",
+      "slot": "earrings",
+      "name": "Pearl Studs Earrings",
+      "thumb": "assets/dolls/doll-tan/thumbs/earrings-pearl-studs.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/earrings-pearl-studs.svg",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-gold-hoops",
+      "slot": "earrings",
+      "name": "Gold Hoops Earrings",
+      "thumb": "assets/dolls/doll-tan/thumbs/earrings-gold-hoops.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/earrings-gold-hoops.svg",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-pink-hearts",
+      "slot": "earrings",
+      "name": "Pink Hearts Earrings",
+      "thumb": "assets/dolls/doll-tan/thumbs/earrings-pink-hearts.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/earrings-pink-hearts.svg",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-yellow-stars",
+      "slot": "earrings",
+      "name": "Yellow Stars Earrings",
+      "thumb": "assets/dolls/doll-tan/thumbs/earrings-yellow-stars.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/earrings-yellow-stars.svg",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-flowers",
+      "slot": "earrings",
+      "name": "Flowers Earrings",
+      "thumb": "assets/dolls/doll-tan/thumbs/earrings-flowers.svg",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-tan/earrings-flowers.svg",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    }
+  ]
+}

@@ -5,17 +5,21 @@ import { svgDoc } from './svg';
 import { BODIES } from './bodies';
 import { drawBody, drawUnderwear } from './draw/body';
 import { ICONS } from './draw/icons';
-import { CATALOG, HAIR_Z, SLOT_Z } from './catalog';
+import { CATALOG } from './catalog';
 import type { DrawFn } from './draw/types';
 import { drawHair } from './draw/hair';
 import { drawEyeshadow, drawLipstick, drawNails } from './draw/makeup';
 import { drawEarrings, drawNecklace } from './draw/jewelry';
+import { drawBottom, drawDress, drawTop } from './draw/clothes';
+import { drawShoes } from './draw/shoes';
+import { dollJson, portraitSvg, thumbSvg } from './compose';
 
 export const DRAWERS: Record<string, DrawFn> = {
   hair: drawHair, eyeshadow: drawEyeshadow, lipstick: drawLipstick, nails: drawNails,
   necklace: drawNecklace, earrings: drawEarrings,
+  bottom: drawBottom, top: drawTop, dress: drawDress, shoes: drawShoes,
 };
-void HAIR_Z; void SLOT_Z;
+
 
 export function generateArt(outRoot: string): number {
   let count = 0;
@@ -33,8 +37,9 @@ export function generateArt(outRoot: string): number {
     write(`${dir}/underwear.svg`, svgDoc('0 0 600 1200', 600, 1200, drawUnderwear(b)));
     for (const item of CATALOG) {
       const draw = DRAWERS[item.slot];
-      if (!draw) continue;
+      if (!draw) throw new Error(`no drawer for slot ${item.slot}`);
       const drawn = draw(b, item);
+      write(`${dir}/thumbs/${item.id}.svg`, thumbSvg(b, item, drawn));
       if (drawn.back !== undefined) {
         write(`${dir}/${item.id}-back.svg`, svgDoc('0 0 600 1200', 600, 1200, drawn.back));
         write(`${dir}/${item.id}-front.svg`, svgDoc('0 0 600 1200', 600, 1200, drawn.main));
@@ -42,6 +47,8 @@ export function generateArt(outRoot: string): number {
         write(`${dir}/${item.id}.svg`, svgDoc('0 0 600 1200', 600, 1200, drawn.main));
       }
     }
+    write(`${dir}/portrait.svg`, portraitSvg(b));
+    write(`data/dolls/${b.id}.json`, JSON.stringify(dollJson(b), null, 2) + '\n');
   }
   return count;
 }
