@@ -6,6 +6,8 @@ import { preloadImages } from './ui/preload';
 import { renderSelectScreen } from './ui/selectScreen';
 import { renderErrorScreen } from './ui/errorScreen';
 import type { Screen } from './ui/screen';
+import { createDollView } from './ui/dollView';
+import { defaultEquipped } from './state/equip';
 
 async function boot() {
   const app = document.getElementById('app')!;
@@ -34,6 +36,9 @@ async function boot() {
       if (!doll) { location.replace('#/'); return; }
       const div = document.createElement('div');
       div.className = 'game-screen';
+      const dv = createDollView(doll, data.categories); // temporary: replaced by the real game screen in Task 13
+      dv.update(defaultEquipped(doll, data.categories));
+      div.append(dv.el);
       app.replaceChildren(div);
       current = { destroy: () => app.replaceChildren() };
       return;
