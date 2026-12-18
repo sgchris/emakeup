@@ -1,0 +1,593 @@
+{
+ "schemaVersion": 1,
+ "order": [
+  "hair",
+  "eyeshadow",
+  "lipstick",
+  "nails",
+  "bottom",
+  "top",
+  "dress",
+  "shoes",
+  "necklace",
+  "earrings"
+ ],
+ "categories": {
+  "hair": {
+   "z": 800,
+   "roi": [
+    [
+     0.08,
+     -0.04,
+     0.92,
+     0.52
+    ]
+   ],
+   "threshold": 34,
+   "check": "hair",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.12
+   ],
+   "thumb_half": null,
+   "group": "hair",
+   "area": "on the head"
+  },
+  "eyeshadow": {
+   "z": 120,
+   "roi": [
+    [
+     0.375,
+     0.1,
+     0.625,
+     0.205
+    ]
+   ],
+   "threshold": 16,
+   "check": "none",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.225
+   ],
+   "thumb_half": null,
+   "group": "top",
+   "area": "on the eyelids"
+  },
+  "lipstick": {
+   "z": 130,
+   "roi": [
+    [
+     0.42,
+     0.225,
+     0.58,
+     0.285
+    ]
+   ],
+   "threshold": 16,
+   "check": "none",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.29
+   ],
+   "thumb_half": null,
+   "group": "top",
+   "area": "on the lips"
+  },
+  "nails": {
+   "z": 140,
+   "roi": [
+    [
+     0.18,
+     0.53,
+     0.33,
+     0.7
+    ],
+    [
+     0.67,
+     0.53,
+     0.82,
+     0.7
+    ]
+   ],
+   "threshold": 22,
+   "check": "none",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.62
+   ],
+   "thumb_half": "left",
+   "group": "hair",
+   "area": "on the fingernails of both hands"
+  },
+  "bottom": {
+   "z": 200,
+   "roi": [
+    [
+     0.0,
+     0.51,
+     1.0,
+     0.97
+    ]
+   ],
+   "threshold": 30,
+   "check": "bottom",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.6
+   ],
+   "thumb_half": null,
+   "group": "bottom",
+   "area": "on the hips and legs"
+  },
+  "top": {
+   "z": 300,
+   "roi": [
+    [
+     0.0,
+     0.305,
+     1.0,
+     0.62
+    ]
+   ],
+   "threshold": 30,
+   "check": "top",
+   "excludes": [
+    "dress"
+   ],
+   "focus": [
+    0.5,
+    0.46
+   ],
+   "thumb_half": null,
+   "group": "top",
+   "area": "on the torso and arms"
+  },
+  "dress": {
+   "z": 400,
+   "roi": [
+    [
+     0.0,
+     0.305,
+     1.0,
+     0.9
+    ]
+   ],
+   "threshold": 30,
+   "check": "dress",
+   "excludes": [
+    "top"
+   ],
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "thumb_half": null,
+   "group": "dress",
+   "area": "on the torso, hips and legs"
+  },
+  "shoes": {
+   "z": 500,
+   "roi": [
+    [
+     0.2,
+     0.8,
+     0.8,
+     1.03
+    ]
+   ],
+   "threshold": 30,
+   "check": "shoes",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.94
+   ],
+   "thumb_half": null,
+   "group": "hair",
+   "area": "on the feet"
+  },
+  "necklace": {
+   "z": 600,
+   "roi": [
+    [
+     0.34,
+     0.305,
+     0.66,
+     0.495
+    ]
+   ],
+   "threshold": 26,
+   "check": "none",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.37
+   ],
+   "thumb_half": null,
+   "group": "bottom",
+   "area": "around the neck, resting on the chest"
+  },
+  "earrings": {
+   "z": 700,
+   "roi": [
+    [
+     0.22,
+     0.14,
+     0.375,
+     0.3
+    ],
+    [
+     0.625,
+     0.14,
+     0.78,
+     0.3
+    ]
+   ],
+   "threshold": 26,
+   "check": "none",
+   "excludes": [],
+   "focus": [
+    0.5,
+    0.26
+   ],
+   "thumb_half": "left",
+   "group": "dress",
+   "area": "in the ears"
+  }
+ },
+ "items": [
+  {
+   "slot": "hair",
+   "id": "hair-long-black",
+   "name": "Long Black Hair",
+   "description": "long, sleek, straight jet-black hair with a centred parting and a straight, perfectly symmetrical fringe; it falls evenly on both sides of the face past the shoulders to mid-chest; one tiny pink hair clip on each side (a matching pair)"
+  },
+  {
+   "slot": "hair",
+   "id": "hair-blonde-ponytail",
+   "name": "Blonde Ponytail",
+   "description": "honey-blonde hair pulled up into ONE high ponytail exactly at the centre of the top of the head, tied with a big pink scrunchie; the tail hangs straight down behind the head; a centred parting with a symmetrical curtain fringe framing the face equally on both sides"
+  },
+  {
+   "slot": "hair",
+   "id": "hair-brown-curly",
+   "name": "Brown Curly Hair",
+   "description": "big, bouncy, voluminous dark-chocolate curly hair to the shoulders with a centred parting, exactly the same volume on the left and on the right; one pink flower clip on each side (a matching pair)"
+  },
+  {
+   "slot": "hair",
+   "id": "hair-pink-pigtails",
+   "name": "Pink Pigtails",
+   "description": "two long bubblegum-pink pigtails of exactly the same length hanging symmetrically over the shoulders, a short straight fringe, a centred parting, each pigtail tied with a yellow bow"
+  },
+  {
+   "slot": "hair",
+   "id": "hair-purple-buns",
+   "name": "Purple Space Buns",
+   "description": "lavender-purple hair in two high space buns of exactly the same size, one on each side of the top of the head, a short straight fringe, a centred parting, a small yellow star clip on each bun, a few short loose strands falling evenly at both sides"
+  },
+  {
+   "slot": "eyeshadow",
+   "id": "eyeshadow-pink",
+   "name": "Pink Eyeshadow",
+   "description": "baby-pink pearly eyeshadow with fine glitter on both eyelids"
+  },
+  {
+   "slot": "eyeshadow",
+   "id": "eyeshadow-lilac",
+   "name": "Lilac Eyeshadow",
+   "description": "lilac / soft purple eyeshadow with silver glitter on both eyelids",
+   "recolor": {
+    "from": "eyeshadow-pink",
+    "color": "#B08EEA"
+   }
+  },
+  {
+   "slot": "eyeshadow",
+   "id": "eyeshadow-blue",
+   "name": "Blue Eyeshadow",
+   "description": "sky-blue eyeshadow with white sparkles on both eyelids",
+   "recolor": {
+    "from": "eyeshadow-pink",
+    "color": "#66B8FF"
+   }
+  },
+  {
+   "slot": "eyeshadow",
+   "id": "eyeshadow-gold",
+   "name": "Gold Eyeshadow",
+   "description": "sunny gold eyeshadow with fine gold glitter on both eyelids",
+   "recolor": {
+    "from": "eyeshadow-pink",
+    "color": "#F2B93B"
+   }
+  },
+  {
+   "slot": "eyeshadow",
+   "id": "eyeshadow-coral",
+   "name": "Coral Eyeshadow",
+   "description": "coral-orange eyeshadow with peach shimmer on both eyelids",
+   "recolor": {
+    "from": "eyeshadow-pink",
+    "color": "#FF8A6B"
+   }
+  },
+  {
+   "slot": "lipstick",
+   "id": "lipstick-pink",
+   "name": "Pink Lipstick",
+   "description": "bubblegum-pink glossy lipstick"
+  },
+  {
+   "slot": "lipstick",
+   "id": "lipstick-red",
+   "name": "Red Lipstick",
+   "description": "classic cherry-red glossy lipstick",
+   "recolor": {
+    "from": "lipstick-pink",
+    "color": "#D81E3C"
+   }
+  },
+  {
+   "slot": "lipstick",
+   "id": "lipstick-coral",
+   "name": "Coral Lipstick",
+   "description": "coral glossy lipstick with tiny sparkles",
+   "recolor": {
+    "from": "lipstick-pink",
+    "color": "#FF6F5E"
+   }
+  },
+  {
+   "slot": "lipstick",
+   "id": "lipstick-berry",
+   "name": "Berry Lipstick",
+   "description": "berry / plum glossy lipstick",
+   "recolor": {
+    "from": "lipstick-pink",
+    "color": "#A02A63"
+   }
+  },
+  {
+   "slot": "lipstick",
+   "id": "lipstick-nude",
+   "name": "Nude Lipstick",
+   "description": "peach-nude lipstick with a clear shiny gloss and a few gold sparkles",
+   "recolor": {
+    "from": "lipstick-pink",
+    "color": "#E3A38F"
+   }
+  },
+  {
+   "slot": "nails",
+   "id": "nails-pink",
+   "name": "Pink Nails",
+   "description": "pastel-pink nail polish on all ten fingernails"
+  },
+  {
+   "slot": "nails",
+   "id": "nails-red",
+   "name": "Red Nails",
+   "description": "cherry-red nail polish on all ten fingernails",
+   "recolor": {
+    "from": "nails-pink",
+    "color": "#D61F3A"
+   }
+  },
+  {
+   "slot": "nails",
+   "id": "nails-lilac",
+   "name": "Lilac Nails",
+   "description": "lilac nail polish with fine glitter on all ten fingernails",
+   "recolor": {
+    "from": "nails-pink",
+    "color": "#B99AE8"
+   }
+  },
+  {
+   "slot": "nails",
+   "id": "nails-blue",
+   "name": "Blue Nails",
+   "description": "sky-blue nail polish on all ten fingernails",
+   "recolor": {
+    "from": "nails-pink",
+    "color": "#5DB5F2"
+   }
+  },
+  {
+   "slot": "nails",
+   "id": "nails-yellow",
+   "name": "Yellow Nails",
+   "description": "golden-yellow nail polish with tiny white dots on all ten fingernails",
+   "recolor": {
+    "from": "nails-pink",
+    "color": "#F6C83A"
+   }
+  },
+  {
+   "slot": "bottom",
+   "id": "bottom-jeans",
+   "name": "Jeans",
+   "description": "blue denim jeans with sparkly pockets, ankle length, worn at the natural waist"
+  },
+  {
+   "slot": "bottom",
+   "id": "bottom-tutu",
+   "name": "Pink Tutu",
+   "description": "a fluffy pink tulle tutu skirt, knee length"
+  },
+  {
+   "slot": "bottom",
+   "id": "bottom-leggings",
+   "name": "Star Leggings",
+   "description": "purple leggings with silver stars, ankle length, fitted to the legs"
+  },
+  {
+   "slot": "bottom",
+   "id": "bottom-white-skirt",
+   "name": "White Skirt",
+   "description": "a white and sky-blue pleated skirt, knee length"
+  },
+  {
+   "slot": "bottom",
+   "id": "bottom-yellow-shorts",
+   "name": "Flower Shorts",
+   "description": "sunny-yellow shorts with a small white flower pattern, just above the knee"
+  },
+  {
+   "slot": "top",
+   "id": "top-pink-heart-tee",
+   "name": "Pink Heart Tee",
+   "description": "a pink short-sleeve T-shirt with one big sparkly heart on the front"
+  },
+  {
+   "slot": "top",
+   "id": "top-yellow-rainbow-tee",
+   "name": "Rainbow Tee",
+   "description": "a sunny-yellow short-sleeve T-shirt with a small rainbow on the front"
+  },
+  {
+   "slot": "top",
+   "id": "top-blue-tank",
+   "name": "Blue Sparkle Tank",
+   "description": "a sky-blue sleeveless top with a little ruffle at the neckline and silver sparkles"
+  },
+  {
+   "slot": "top",
+   "id": "top-striped",
+   "name": "Striped Top",
+   "description": "a white long-sleeve top with pink horizontal stripes"
+  },
+  {
+   "slot": "top",
+   "id": "top-polka-blouse",
+   "name": "Polka Dot Blouse",
+   "description": "a coral puffy-sleeve blouse with white polka dots and a small bow at the collar"
+  },
+  {
+   "slot": "dress",
+   "id": "dress-pink-princess",
+   "name": "Pink Princess Dress",
+   "description": "a pink princess ball gown with a sparkly bodice, short puffy sleeves and a big tulle skirt down to mid-calf"
+  },
+  {
+   "slot": "dress",
+   "id": "dress-rainbow",
+   "name": "Rainbow Dress",
+   "description": "a rainbow sparkly sundress with thin straps and a flared skirt down to mid-calf"
+  },
+  {
+   "slot": "dress",
+   "id": "dress-blue-party",
+   "name": "Blue Party Dress",
+   "description": "a royal-blue party dress with silver sparkles and a little bow at the waist, skirt down to mid-calf"
+  },
+  {
+   "slot": "dress",
+   "id": "dress-red-polka",
+   "name": "Red Polka Dress",
+   "description": "a red dress with white polka dots, short sleeves and a flared skirt down to mid-calf"
+  },
+  {
+   "slot": "dress",
+   "id": "dress-sunflower",
+   "name": "Sunflower Dress",
+   "description": "a sunny-yellow sundress with sunflowers and thin straps, skirt down to mid-calf"
+  },
+  {
+   "slot": "shoes",
+   "id": "shoes-white-sneakers",
+   "name": "White Sneakers",
+   "description": "white sneakers with pink laces and a pink sole"
+  },
+  {
+   "slot": "shoes",
+   "id": "shoes-pink-ballet",
+   "name": "Pink Ballet Flats",
+   "description": "pink ballet flats with small bows"
+  },
+  {
+   "slot": "shoes",
+   "id": "shoes-red-mary-janes",
+   "name": "Red Mary Janes",
+   "description": "red Mary Jane shoes with a strap and a shiny buckle"
+  },
+  {
+   "slot": "shoes",
+   "id": "shoes-silver-sandals",
+   "name": "Silver Sandals",
+   "description": "silver sparkly sandals with a small flower on the strap (the bare toes stay visible)"
+  },
+  {
+   "slot": "shoes",
+   "id": "shoes-rain-boots",
+   "name": "Rain Boots",
+   "description": "sky-blue rain boots with little yellow ducks, reaching just below the knee"
+  },
+  {
+   "slot": "necklace",
+   "id": "necklace-gold-heart",
+   "name": "Gold Heart Necklace",
+   "description": "a gold chain necklace with a big sparkly heart pendant"
+  },
+  {
+   "slot": "necklace",
+   "id": "necklace-pearls",
+   "name": "Pearl Necklace",
+   "description": "a single strand of shiny white pearls"
+  },
+  {
+   "slot": "necklace",
+   "id": "necklace-rainbow-beads",
+   "name": "Rainbow Beads",
+   "description": "a rainbow necklace of big round colourful beads"
+  },
+  {
+   "slot": "necklace",
+   "id": "necklace-star",
+   "name": "Silver Star Necklace",
+   "description": "a silver chain necklace with a big star pendant"
+  },
+  {
+   "slot": "necklace",
+   "id": "necklace-flowers",
+   "name": "Flower Garland",
+   "description": "a garland necklace of pink and white flowers"
+  },
+  {
+   "slot": "earrings",
+   "id": "earrings-gold-hoops",
+   "name": "Gold Hoops",
+   "description": "big gold hoop earrings, one in each ear"
+  },
+  {
+   "slot": "earrings",
+   "id": "earrings-pink-hearts",
+   "name": "Pink Hearts",
+   "description": "pink heart drop earrings, one in each ear"
+  },
+  {
+   "slot": "earrings",
+   "id": "earrings-pearls",
+   "name": "Pearl Drops",
+   "description": "pearl earrings (a pearl stud with a pearl drop below), one in each ear"
+  },
+  {
+   "slot": "earrings",
+   "id": "earrings-yellow-stars",
+   "name": "Yellow Stars",
+   "description": "yellow star drop earrings, one in each ear"
+  },
+  {
+   "slot": "earrings",
+   "id": "earrings-daisies",
+   "name": "Daisy Earrings",
+   "description": "white and yellow daisy flower earrings, one in each ear"
+  }
+ ]
+}

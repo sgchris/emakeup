@@ -65,6 +65,41 @@ Create `public/data/dolls/<id>.json` (copy an existing one) with its own art, th
 to `manifest.json`. A doll must define `defaults.hair` (hair can never be empty) and a `focus` point for every slot that has items
 (where the sparkle appears). Every layer image of a doll must have the doll's `canvas` aspect ratio (600:1200 for the starter dolls).
 
+### Generating a new doll with AI (fit is guaranteed by construction)
+
+Tools live in `tools/doll-pipeline/` (Python, needs `pip install -r tools/doll-pipeline/requirements.txt` and an
+`OPENROUTER_API_KEY` in `.env`, see `.env.example`).
+
+Run **one command**: `python tools/doll-pipeline/generate_new_doll.py`. It does everything:
+
+1. Asks for the name and looks (skin, body, face, eyes; they fill the `{{PLACEHOLDERS}}` of the generic template
+   `tools/doll-pipeline/PROMPTS.md`), generates the bald **master doll** (and pauses so you can check it), then the
+   **try-on renders**: the doll wearing several items at once. To keep the cost down:
+   - **Batched slots:** items of *different* categories whose body zones cannot overlap share one render (hair + shoes +
+     nails, top + eyeshadow + lipstick, bottom + necklace, dress + earrings; the groups and zones are in `catalog.json`,
+     `validate_catalog` rejects overlapping zones). Each item is still cut out of its own zone only. ~20 renders
+     instead of ~50.
+   - **Recoloured makeup:** lipstick, eyeshadow and nail colours are drawn once (base item) and the other colours are
+     derived by re-tinting it (`"recolor"` in `catalog.json`), which also keeps the shapes identical.
+   - **Partial retries:** every item is checked on its own; only the items that fail are drawn again, in a smaller
+     render (up to 3 attempts).
+
+   Output goes to `art-source/doll-<name>/` (not served by the game); `renders/_index.json` records which render each
+   accepted item comes from. Automatic quality gates (`qa.py`): doll unchanged, flat green background, hair left/right
+   symmetric, tops/bottoms/dresses cover the body, shoes sit on the feet, nothing outside an item's zone.
+2. **Slices** the renders into game layers by subtracting the bare master doll (so garments fit her body and show only
+   their outer front surface), re-tints the recoloured items, writes layers + thumbnails to
+   `public/assets/dolls/doll-<name>/`, the doll JSON and the manifest entry, and contact sheets to `.preview/`.
+3. Runs `npm run validate-data`.
+
+Useful options: `--items hair-purple-buns,shoes` redraws only those items (item ids, categories or render groups);
+`--slice-only` re-slices without calling the API; `--dry-run --show-prompts` prints the prompts without calling the API;
+`--no-slice`, `--allow-failures`, `--skip-existing`, `--help` for the rest. Look at the contact sheets in `.preview/`
+(hair symmetry, fit of tops/bottoms/shoes), then `npm run dev`.
+
+To add or change items, edit `catalog.json` (ids, names, descriptions, z-order, per-category zones, render group and thresholds) and the
+per-category `RULES:<category>` blocks in `PROMPTS.md`. Tests: `python tools/doll-pipeline/tests/test_pipeline.py`.
+
 ## Replacing art with PNG
 
 Change the file extension in the JSON (`.svg` to `.png`) and drop the PNG in. PNG parts: 1200x2400. Thumbs: at least 320x320.

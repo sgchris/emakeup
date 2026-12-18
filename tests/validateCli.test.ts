@@ -21,7 +21,7 @@ describe('validate-data CLI', () => {
   it('shipped data passes', async () => {
     const r = await runValidateData(dir);
     expect(r.ok).toBe(true);
-    expect(r.lines[0]).toBe('OK: 2 dolls, 10 categories, 108 items');
+    expect(r.lines[0]).toBe('OK: 3 dolls, 10 categories, 158 items');
   });
   it('fails on a missing image file', async () => {
     fs.rmSync(path.join(dir, 'assets/dolls/doll-light/thumbs/hair-bob.svg'));

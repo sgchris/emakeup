@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "id": "doll-maya",
+  "name": "Maya",
+  "portrait": "assets/dolls/doll-maya/portrait.png",
+  "canvas": {
+    "width": 600,
+    "height": 900
+  },
+  "base": [
+    {
+      "id": "body",
+      "name": "Body",
+      "removable": false,
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/body.png",
+          "z": 100
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "hair": "hair-long-black"
+  },
+  "focus": {
+    "hair": {
+      "x": 0.5,
+      "y": 0.12
+    },
+    "eyeshadow": {
+      "x": 0.5,
+      "y": 0.225
+    },
+    "lipstick": {
+      "x": 0.5,
+      "y": 0.29
+    },
+    "earrings": {
+      "x": 0.5,
+      "y": 0.26
+    },
+    "necklace": {
+      "x": 0.5,
+      "y": 0.37
+    },
+    "top": {
+      "x": 0.5,
+      "y": 0.46
+    },
+    "dress": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "bottom": {
+      "x": 0.5,
+      "y": 0.6
+    },
+    "nails": {
+      "x": 0.5,
+      "y": 0.62
+    },
+    "shoes": {
+      "x": 0.5,
+      "y": 0.94
+    }
+  },
+  "items": [
+    {
+      "id": "hair-long-black",
+      "slot": "hair",
+      "name": "Long Black Hair",
+      "thumb": "assets/dolls/doll-maya/thumbs/hair-long-black.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/hair-long-black.png",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-blonde-ponytail",
+      "slot": "hair",
+      "name": "Blonde Ponytail",
+      "thumb": "assets/dolls/doll-maya/thumbs/hair-blonde-ponytail.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/hair-blonde-ponytail.png",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-brown-curly",
+      "slot": "hair",
+      "name": "Brown Curly Hair",
+      "thumb": "assets/dolls/doll-maya/thumbs/hair-brown-curly.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/hair-brown-curly.png",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-pink-pigtails",
+      "slot": "hair",
+      "name": "Pink Pigtails",
+      "thumb": "assets/dolls/doll-maya/thumbs/hair-pink-pigtails.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/hair-pink-pigtails.png",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "hair-purple-buns",
+      "slot": "hair",
+      "name": "Purple Space Buns",
+      "thumb": "assets/dolls/doll-maya/thumbs/hair-purple-buns.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/hair-purple-buns.png",
+          "z": 800
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-pink",
+      "slot": "eyeshadow",
+      "name": "Pink Eyeshadow",
+      "thumb": "assets/dolls/doll-maya/thumbs/eyeshadow-pink.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/eyeshadow-pink.png",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-lilac",
+      "slot": "eyeshadow",
+      "name": "Lilac Eyeshadow",
+      "thumb": "assets/dolls/doll-maya/thumbs/eyeshadow-lilac.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/eyeshadow-lilac.png",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-blue",
+      "slot": "eyeshadow",
+      "name": "Blue Eyeshadow",
+      "thumb": "assets/dolls/doll-maya/thumbs/eyeshadow-blue.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/eyeshadow-blue.png",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-gold",
+      "slot": "eyeshadow",
+      "name": "Gold Eyeshadow",
+      "thumb": "assets/dolls/doll-maya/thumbs/eyeshadow-gold.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/eyeshadow-gold.png",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "eyeshadow-coral",
+      "slot": "eyeshadow",
+      "name": "Coral Eyeshadow",
+      "thumb": "assets/dolls/doll-maya/thumbs/eyeshadow-coral.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/eyeshadow-coral.png",
+          "z": 120
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-pink",
+      "slot": "lipstick",
+      "name": "Pink Lipstick",
+      "thumb": "assets/dolls/doll-maya/thumbs/lipstick-pink.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/lipstick-pink.png",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-red",
+      "slot": "lipstick",
+      "name": "Red Lipstick",
+      "thumb": "assets/dolls/doll-maya/thumbs/lipstick-red.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/lipstick-red.png",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-coral",
+      "slot": "lipstick",
+      "name": "Coral Lipstick",
+      "thumb": "assets/dolls/doll-maya/thumbs/lipstick-coral.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/lipstick-coral.png",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-berry",
+      "slot": "lipstick",
+      "name": "Berry Lipstick",
+      "thumb": "assets/dolls/doll-maya/thumbs/lipstick-berry.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/lipstick-berry.png",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "lipstick-nude",
+      "slot": "lipstick",
+      "name": "Nude Lipstick",
+      "thumb": "assets/dolls/doll-maya/thumbs/lipstick-nude.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/lipstick-nude.png",
+          "z": 130
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-pink",
+      "slot": "nails",
+      "name": "Pink Nails",
+      "thumb": "assets/dolls/doll-maya/thumbs/nails-pink.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/nails-pink.png",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-red",
+      "slot": "nails",
+      "name": "Red Nails",
+      "thumb": "assets/dolls/doll-maya/thumbs/nails-red.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/nails-red.png",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-lilac",
+      "slot": "nails",
+      "name": "Lilac Nails",
+      "thumb": "assets/dolls/doll-maya/thumbs/nails-lilac.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/nails-lilac.png",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-blue",
+      "slot": "nails",
+      "name": "Blue Nails",
+      "thumb": "assets/dolls/doll-maya/thumbs/nails-blue.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/nails-blue.png",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "nails-yellow",
+      "slot": "nails",
+      "name": "Yellow Nails",
+      "thumb": "assets/dolls/doll-maya/thumbs/nails-yellow.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/nails-yellow.png",
+          "z": 140
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-jeans",
+      "slot": "bottom",
+      "name": "Jeans",
+      "thumb": "assets/dolls/doll-maya/thumbs/bottom-jeans.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/bottom-jeans.png",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-tutu",
+      "slot": "bottom",
+      "name": "Pink Tutu",
+      "thumb": "assets/dolls/doll-maya/thumbs/bottom-tutu.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/bottom-tutu.png",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-leggings",
+      "slot": "bottom",
+      "name": "Star Leggings",
+      "thumb": "assets/dolls/doll-maya/thumbs/bottom-leggings.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/bottom-leggings.png",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-white-skirt",
+      "slot": "bottom",
+      "name": "White Skirt",
+      "thumb": "assets/dolls/doll-maya/thumbs/bottom-white-skirt.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/bottom-white-skirt.png",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "bottom-yellow-shorts",
+      "slot": "bottom",
+      "name": "Flower Shorts",
+      "thumb": "assets/dolls/doll-maya/thumbs/bottom-yellow-shorts.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/bottom-yellow-shorts.png",
+          "z": 200
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "top-pink-heart-tee",
+      "slot": "top",
+      "name": "Pink Heart Tee",
+      "thumb": "assets/dolls/doll-maya/thumbs/top-pink-heart-tee.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/top-pink-heart-tee.png",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-yellow-rainbow-tee",
+      "slot": "top",
+      "name": "Rainbow Tee",
+      "thumb": "assets/dolls/doll-maya/thumbs/top-yellow-rainbow-tee.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/top-yellow-rainbow-tee.png",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-blue-tank",
+      "slot": "top",
+      "name": "Blue Sparkle Tank",
+      "thumb": "assets/dolls/doll-maya/thumbs/top-blue-tank.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/top-blue-tank.png",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-striped",
+      "slot": "top",
+      "name": "Striped Top",
+      "thumb": "assets/dolls/doll-maya/thumbs/top-striped.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/top-striped.png",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "top-polka-blouse",
+      "slot": "top",
+      "name": "Polka Dot Blouse",
+      "thumb": "assets/dolls/doll-maya/thumbs/top-polka-blouse.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/top-polka-blouse.png",
+          "z": 300
+        }
+      ],
+      "excludes": [
+        "dress"
+      ]
+    },
+    {
+      "id": "dress-pink-princess",
+      "slot": "dress",
+      "name": "Pink Princess Dress",
+      "thumb": "assets/dolls/doll-maya/thumbs/dress-pink-princess.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/dress-pink-princess.png",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-rainbow",
+      "slot": "dress",
+      "name": "Rainbow Dress",
+      "thumb": "assets/dolls/doll-maya/thumbs/dress-rainbow.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/dress-rainbow.png",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-blue-party",
+      "slot": "dress",
+      "name": "Blue Party Dress",
+      "thumb": "assets/dolls/doll-maya/thumbs/dress-blue-party.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/dress-blue-party.png",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-red-polka",
+      "slot": "dress",
+      "name": "Red Polka Dress",
+      "thumb": "assets/dolls/doll-maya/thumbs/dress-red-polka.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/dress-red-polka.png",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "dress-sunflower",
+      "slot": "dress",
+      "name": "Sunflower Dress",
+      "thumb": "assets/dolls/doll-maya/thumbs/dress-sunflower.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/dress-sunflower.png",
+          "z": 400
+        }
+      ],
+      "excludes": [
+        "top"
+      ]
+    },
+    {
+      "id": "shoes-white-sneakers",
+      "slot": "shoes",
+      "name": "White Sneakers",
+      "thumb": "assets/dolls/doll-maya/thumbs/shoes-white-sneakers.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/shoes-white-sneakers.png",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-pink-ballet",
+      "slot": "shoes",
+      "name": "Pink Ballet Flats",
+      "thumb": "assets/dolls/doll-maya/thumbs/shoes-pink-ballet.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/shoes-pink-ballet.png",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-red-mary-janes",
+      "slot": "shoes",
+      "name": "Red Mary Janes",
+      "thumb": "assets/dolls/doll-maya/thumbs/shoes-red-mary-janes.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/shoes-red-mary-janes.png",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-silver-sandals",
+      "slot": "shoes",
+      "name": "Silver Sandals",
+      "thumb": "assets/dolls/doll-maya/thumbs/shoes-silver-sandals.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/shoes-silver-sandals.png",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "shoes-rain-boots",
+      "slot": "shoes",
+      "name": "Rain Boots",
+      "thumb": "assets/dolls/doll-maya/thumbs/shoes-rain-boots.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/shoes-rain-boots.png",
+          "z": 500
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-gold-heart",
+      "slot": "necklace",
+      "name": "Gold Heart Necklace",
+      "thumb": "assets/dolls/doll-maya/thumbs/necklace-gold-heart.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/necklace-gold-heart.png",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-pearls",
+      "slot": "necklace",
+      "name": "Pearl Necklace",
+      "thumb": "assets/dolls/doll-maya/thumbs/necklace-pearls.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/necklace-pearls.png",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-rainbow-beads",
+      "slot": "necklace",
+      "name": "Rainbow Beads",
+      "thumb": "assets/dolls/doll-maya/thumbs/necklace-rainbow-beads.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/necklace-rainbow-beads.png",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-star",
+      "slot": "necklace",
+      "name": "Silver Star Necklace",
+      "thumb": "assets/dolls/doll-maya/thumbs/necklace-star.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/necklace-star.png",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "necklace-flowers",
+      "slot": "necklace",
+      "name": "Flower Garland",
+      "thumb": "assets/dolls/doll-maya/thumbs/necklace-flowers.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/necklace-flowers.png",
+          "z": 600
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-gold-hoops",
+      "slot": "earrings",
+      "name": "Gold Hoops",
+      "thumb": "assets/dolls/doll-maya/thumbs/earrings-gold-hoops.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/earrings-gold-hoops.png",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-pink-hearts",
+      "slot": "earrings",
+      "name": "Pink Hearts",
+      "thumb": "assets/dolls/doll-maya/thumbs/earrings-pink-hearts.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/earrings-pink-hearts.png",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-pearls",
+      "slot": "earrings",
+      "name": "Pearl Drops",
+      "thumb": "assets/dolls/doll-maya/thumbs/earrings-pearls.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/earrings-pearls.png",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-yellow-stars",
+      "slot": "earrings",
+      "name": "Yellow Stars",
+      "thumb": "assets/dolls/doll-maya/thumbs/earrings-yellow-stars.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/earrings-yellow-stars.png",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    },
+    {
+      "id": "earrings-daisies",
+      "slot": "earrings",
+      "name": "Daisy Earrings",
+      "thumb": "assets/dolls/doll-maya/thumbs/earrings-daisies.png",
+      "parts": [
+        {
+          "src": "assets/dolls/doll-maya/earrings-daisies.png",
+          "z": 700
+        }
+      ],
+      "excludes": []
+    }
+  ]
+}

@@ -5,3 +5,8 @@ playwright-report/
 .vite/
 .superpowers/
 .preview/
+
+.env
+__pycache__/
+art-source/**/*.candidate.png
+art-source/**/*.rejected.png
