@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => { await fresh(page); });
 test('1: selection shows two doll cards and opens the doll', async ({ page }) => {
   await expect(page.locator('.doll-card')).toHaveCount(2);
   await page.locator('.doll-card').first().click();
-  await expect(page).toHaveURL(/#\/play\/doll-light$/);
+  await expect(page).toHaveURL(/#\/play\/doll-maya$/);
   await expect(page.locator('.game-screen')).toBeVisible();
 });
 
@@ -21,9 +21,9 @@ test('unknown doll id redirects to selection', async ({ page }) => {
   await expect(page).toHaveURL(/#\/$/);
 });
 
-test('selection screen has no visible text', async ({ page }) => {
+test('selection screen shows only the doll names', async ({ page }) => {
   await expect(page.locator('.doll-card')).toHaveCount(2);
-  await expect(page.locator('main')).toHaveText('');
+  await expect(page.locator('.doll-card .doll-name')).toHaveText(['Maya', 'Zoe']);
 });
 
 test('error screen on broken data', async ({ page }) => {
@@ -33,7 +33,7 @@ test('error screen on broken data', async ({ page }) => {
   await expect(page.locator('.error-screen .reload')).toBeVisible();
 });
 
-async function openDoll(page: Page, id = 'doll-light') {
+async function openDoll(page: Page, id = 'doll-maya') {
   await page.locator(`.doll-card[data-doll-id="${id}"]`).click();
   await expect(page.locator('.doll')).toBeVisible();
   await expect(page.locator('.doll:not(.loading)')).toHaveCount(1);
@@ -46,22 +46,22 @@ const layerItems = (page: Page) =>
 
 test('doll renders default look in layer order', async ({ page }) => {
   await openDoll(page);
-  await expect(page.locator('img.layer')).toHaveCount(4);
-  expect(await layerItems(page)).toEqual(['hair-long-straight', 'body', 'underwear', 'hair-long-straight']);
+  await expect(page.locator('img.layer')).toHaveCount(2);
+  expect(await layerItems(page)).toEqual(['body', 'hair-long-black']);
 });
 
 test('missing layer image is removed silently', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.route('**/hair-long-straight-front.svg', (r) => r.fulfill({ status: 404 }));
+  await page.route('**/hair-long-black.png', (r) => r.fulfill({ status: 404 }));
   await openDoll(page);
-  await expect(page.locator('img.layer')).toHaveCount(3);
+  await expect(page.locator('img.layer')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
 const tab = (page: Page, slot: string) => page.locator(`.tab[data-slot="${slot}"]`);
 const openWin = (page: Page) => page.locator('.window.open');
-const DEFAULT_LOOK = ['hair-long-straight', 'body', 'underwear', 'hair-long-straight'];
+const DEFAULT_LOOK = ['body', 'hair-long-black'];
 
 test('2: ten tabs, five on each side', async ({ page }) => {
   await openDoll(page);
@@ -79,13 +79,13 @@ test('3: hair window applies a new hair and it persists across reload', async ({
   await expect(openWin(page).locator('.apply')).not.toHaveClass(/done/);
   await openWin(page).locator('.apply').click();
   await expect(openWin(page).locator('.apply')).toHaveClass(/done/);
-  await expect(page.locator('img.layer[data-item="hair-ponytail"]')).toHaveCount(2);
+  await expect(page.locator('img.layer[data-item="hair-blonde-ponytail"]')).toHaveCount(1);
   const after = await page.locator('img.layer[data-item^="hair-"]').first().getAttribute('src');
   expect(after).not.toBe(before);
   await page.reload();
   await page.goto('/#/'); // a reload keeps the route; go back to the selection screen like a returning child would
   await page.locator('.doll-card').first().click();
-  await expect(page.locator('img.layer[data-item="hair-ponytail"]')).toHaveCount(2);
+  await expect(page.locator('img.layer[data-item="hair-blonde-ponytail"]')).toHaveCount(1);
 });
 
 test('browsing with arrows never changes the doll', async ({ page }) => {
@@ -114,7 +114,7 @@ test('5: lipstick can be removed with NONE; hair has no NONE', async ({ page }) 
   await tab(page, 'lipstick').click();
   await openWin(page).locator('.arrow.next').click();
   await openWin(page).locator('.apply').click();
-  await expect(page.locator('img.layer[data-item="lipstick-red"]')).toHaveCount(1);
+  await expect(page.locator('img.layer[data-item="lipstick-pink"]')).toHaveCount(1);
   await openWin(page).locator('.arrow.prev').click();
   await expect(openWin(page).locator('.preview .none-entry')).toBeVisible();
   await openWin(page).locator('.apply').click();
@@ -168,7 +168,7 @@ test('7: holding reset 2.1 s restores the default look', async ({ page }) => {
   await page.mouse.down();
   await page.waitForTimeout(2100);
   await page.mouse.up();
-  await expect(page.locator('img.layer')).toHaveCount(4);
+  await expect(page.locator('img.layer')).toHaveCount(2);
   expect(await layerItems(page)).toEqual(DEFAULT_LOOK);
   await expect(openWin(page)).toHaveCount(0);
 });
@@ -262,8 +262,8 @@ test('interactive controls are at least 56x56', async ({ page }) => {
   for (const sel of ['.tab', '.btn-home', '.btn-reset', '.window.open .arrow', '.window.open .apply']) await size(sel);
 });
 
-test('both dolls load with 54 items each', async ({ page }) => {
-  for (const id of ['doll-light', 'doll-tan']) {
+test('both dolls load with 50 items each', async ({ page }) => {
+  for (const id of ['doll-maya', 'doll-zoe']) {
     await page.goto('/#/');
     await page.locator(`.doll-card[data-doll-id="${id}"]`).click();
     await expect(page.locator('.doll:not(.loading)')).toHaveCount(1);
@@ -273,6 +273,6 @@ test('both dolls load with 54 items each', async ({ page }) => {
       // one dot per carousel entry; every optional category has an extra NONE entry (only hair is required)
       total += (await page.locator(`.window[data-slot="${slot}"] .dot`).count()) - (slot === 'hair' ? 0 : 1);
     }
-    expect(total, id).toBe(54);
+    expect(total, id).toBe(50);
   }
 });

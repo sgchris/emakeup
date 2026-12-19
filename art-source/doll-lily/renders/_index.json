@@ -1,0 +1,177 @@
+{
+ "renders": {
+  "hair-279933.png": [
+   "hair-long-black",
+   "shoes-white-sneakers"
+  ],
+  "hair-1a4789.png": [
+   "hair-blonde-ponytail",
+   "shoes-pink-ballet"
+  ],
+  "hair-f93d0e.png": [
+   "hair-brown-curly",
+   "shoes-red-mary-janes"
+  ],
+  "hair-328dea.png": [
+   "hair-pink-pigtails",
+   "shoes-silver-sandals"
+  ],
+  "hair-c8cc93.png": [
+   "hair-purple-buns",
+   "shoes-rain-boots"
+  ],
+  "top-c6565a.png": [
+   "top-pink-heart-tee"
+  ],
+  "top-4a25cc.png": [
+   "top-yellow-rainbow-tee"
+  ],
+  "top-17aac7.png": [
+   "top-blue-tank"
+  ],
+  "top-2da2b5.png": [
+   "top-striped"
+  ],
+  "top-76b853.png": [
+   "top-polka-blouse"
+  ],
+  "bottom-c33ae6.png": [
+   "bottom-jeans",
+   "necklace-gold-heart"
+  ],
+  "bottom-09073a.png": [
+   "bottom-tutu",
+   "necklace-pearls"
+  ],
+  "bottom-4188d0.png": [
+   "bottom-leggings",
+   "necklace-rainbow-beads"
+  ],
+  "bottom-350fb6.png": [
+   "bottom-white-skirt",
+   "necklace-star"
+  ],
+  "bottom-99c380.png": [
+   "bottom-yellow-shorts",
+   "necklace-flowers"
+  ],
+  "dress-1920bf.png": [
+   "dress-pink-princess",
+   "earrings-gold-hoops"
+  ],
+  "dress-b6d9dd.png": [
+   "dress-rainbow",
+   "earrings-pink-hearts"
+  ],
+  "dress-0c5004.png": [
+   "dress-blue-party",
+   "earrings-pearls"
+  ],
+  "dress-2e6b32.png": [
+   "dress-red-polka",
+   "earrings-yellow-stars"
+  ],
+  "dress-4c1ee7.png": [
+   "dress-sunflower",
+   "earrings-daisies"
+  ]
+ },
+ "accepted": {
+  "hair-long-black": "hair-279933.png",
+  "shoes-white-sneakers": "hair-279933.png",
+  "shoes-pink-ballet": "hair-1a4789.png",
+  "hair-brown-curly": "hair-f93d0e.png",
+  "shoes-red-mary-janes": "hair-f93d0e.png",
+  "hair-pink-pigtails": "hair-328dea.png",
+  "shoes-silver-sandals": "hair-328dea.png",
+  "hair-purple-buns": "hair-c8cc93.png",
+  "shoes-rain-boots": "hair-c8cc93.png",
+  "top-pink-heart-tee": "top-c6565a.png",
+  "top-yellow-rainbow-tee": "top-4a25cc.png",
+  "top-blue-tank": "top-17aac7.png",
+  "top-striped": "top-2da2b5.png",
+  "top-polka-blouse": "top-76b853.png",
+  "bottom-jeans": "bottom-c33ae6.png",
+  "necklace-gold-heart": "bottom-c33ae6.png",
+  "bottom-tutu": "bottom-09073a.png",
+  "necklace-pearls": "bottom-09073a.png",
+  "bottom-leggings": "bottom-4188d0.png",
+  "necklace-rainbow-beads": "bottom-4188d0.png",
+  "bottom-white-skirt": "bottom-350fb6.png",
+  "necklace-star": "bottom-350fb6.png",
+  "bottom-yellow-shorts": "bottom-99c380.png",
+  "necklace-flowers": "bottom-99c380.png",
+  "dress-pink-princess": "dress-1920bf.png",
+  "earrings-gold-hoops": "dress-1920bf.png",
+  "dress-rainbow": "dress-b6d9dd.png",
+  "earrings-pink-hearts": "dress-b6d9dd.png",
+  "dress-blue-party": "dress-0c5004.png",
+  "earrings-pearls": "dress-0c5004.png",
+  "dress-red-polka": "dress-2e6b32.png",
+  "earrings-yellow-stars": "dress-2e6b32.png",
+  "dress-sunflower": "dress-4c1ee7.png",
+  "earrings-daisies": "dress-4c1ee7.png"
+ },
+ "problems": {
+  "hair-long-black": [],
+  "shoes-white-sneakers": [],
+  "hair-blonde-ponytail": [
+   "hair is not left/right symmetric (symmetry 0.82 < 0.88)"
+  ],
+  "shoes-pink-ballet": [],
+  "hair-brown-curly": [],
+  "shoes-red-mary-janes": [],
+  "hair-pink-pigtails": [],
+  "shoes-silver-sandals": [],
+  "hair-purple-buns": [],
+  "shoes-rain-boots": [],
+  "top-pink-heart-tee": [],
+  "top-yellow-rainbow-tee": [],
+  "top-blue-tank": [],
+  "top-striped": [],
+  "top-polka-blouse": [],
+  "bottom-jeans": [],
+  "necklace-gold-heart": [],
+  "bottom-tutu": [],
+  "necklace-pearls": [],
+  "bottom-leggings": [],
+  "necklace-rainbow-beads": [],
+  "bottom-white-skirt": [],
+  "necklace-star": [],
+  "bottom-yellow-shorts": [],
+  "necklace-flowers": [],
+  "dress-pink-princess": [],
+  "earrings-gold-hoops": [],
+  "dress-rainbow": [],
+  "earrings-pink-hearts": [],
+  "dress-blue-party": [],
+  "earrings-pearls": [],
+  "dress-red-polka": [],
+  "earrings-yellow-stars": [],
+  "dress-sunflower": [],
+  "earrings-daisies": []
+ },
+ "costs": {
+  "hair-279933.png": 0.0426,
+  "hair-1a4789.png": 0.0506,
+  "hair-5877fe.png": 0.0536,
+  "hair-f93d0e.png": 0.0438,
+  "hair-328dea.png": 0.0428,
+  "hair-c8cc93.png": 0.0439,
+  "top-c6565a.png": 0.0415,
+  "top-4a25cc.png": 0.0424,
+  "top-17aac7.png": 0.0422,
+  "top-2da2b5.png": 0.0418,
+  "top-76b853.png": 0.0423,
+  "bottom-c33ae6.png": 0.0434,
+  "bottom-09073a.png": 0.046,
+  "bottom-4188d0.png": 0.042,
+  "bottom-350fb6.png": 0.0421,
+  "bottom-99c380.png": 0.0497,
+  "dress-1920bf.png": 0.0442,
+  "dress-b6d9dd.png": 0.0431,
+  "dress-0c5004.png": 0.0486,
+  "dress-2e6b32.png": 0.0437,
+  "dress-4c1ee7.png": 0.044
+ }
+}

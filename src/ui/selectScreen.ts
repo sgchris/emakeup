@@ -13,7 +13,10 @@ export function renderSelectScreen(root: HTMLElement, data: GameData, onPick: (d
     img.src = doll.portrait;
     img.alt = '';
     img.draggable = false;
-    card.append(img);
+    const name = document.createElement('span');
+    name.className = 'doll-name';
+    name.textContent = doll.name;
+    card.append(img, name);
     card.addEventListener('click', () => onPick(doll.id));
     main.append(card);
   }

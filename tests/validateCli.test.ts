@@ -11,7 +11,7 @@ beforeEach(() => {
   fs.cpSync('public/assets', path.join(dir, 'assets'), { recursive: true });
 });
 const editDoll = (fn: (d: any) => void) => {
-  const p = path.join(dir, 'data/dolls/doll-light.json');
+  const p = path.join(dir, 'data/dolls/doll-maya.json');
   const d = JSON.parse(fs.readFileSync(p, 'utf8'));
   fn(d);
   fs.writeFileSync(p, JSON.stringify(d));
@@ -21,13 +21,13 @@ describe('validate-data CLI', () => {
   it('shipped data passes', async () => {
     const r = await runValidateData(dir);
     expect(r.ok).toBe(true);
-    expect(r.lines[0]).toBe('OK: 3 dolls, 10 categories, 158 items');
+    expect(r.lines[0]).toBe('OK: 2 dolls, 10 categories, 100 items');
   });
   it('fails on a missing image file', async () => {
-    fs.rmSync(path.join(dir, 'assets/dolls/doll-light/thumbs/hair-bob.svg'));
+    fs.rmSync(path.join(dir, 'assets/dolls/doll-maya/thumbs/hair-long-black.png'));
     const r = await runValidateData(dir);
     expect(r.ok).toBe(false);
-    expect(r.lines.join('\n')).toContain('missing file "assets/dolls/doll-light/thumbs/hair-bob.svg"');
+    expect(r.lines.join('\n')).toContain('missing file "assets/dolls/doll-maya/thumbs/hair-long-black.png"');
   });
   it('fails on an item with an unknown slot', async () => {
     editDoll((d) => { d.items[0].slot = 'hat'; });

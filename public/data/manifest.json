@@ -3,20 +3,16 @@
   "categories": "data/categories.json",
   "dolls": [
     {
-      "id": "doll-light",
-      "file": "data/dolls/doll-light.json"
-    },
-    {
-      "id": "doll-tan",
-      "file": "data/dolls/doll-tan.json"
-    },
-    {
       "id": "doll-maya",
       "file": "data/dolls/doll-maya.json"
     },
     {
       "id": "doll-zoe",
       "file": "data/dolls/doll-zoe.json"
+    },
+    {
+      "id": "doll-lily",
+      "file": "data/dolls/doll-lily.json"
     }
   ]
 }
