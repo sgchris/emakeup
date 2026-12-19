@@ -144,9 +144,9 @@ describe('validator', () => {
     expect(r.issues.some((i) => i.severity === 'fatal' && i.message.includes('apart'))).toBe(true);
   });
 
-  it('tab spacing of exactly 0.11 passes despite float error', () => {
+  it('tab spacing of exactly 0.20 passes despite float error', () => {
     const raw = rawCategories();
-    raw.categories[1].tabY = 0.19; raw.categories[4].tabY = 0.30; // right side
+    raw.categories[1].tabY = 0.10; raw.categories[4].tabY = 0.30; // right side
     const r = validateCategories(raw, 'c.json');
     expect(r.issues).toEqual([]);
   });

@@ -1,6 +1,6 @@
 import type { Category, ItemId } from '../types';
 import { indexOfEquipped, isEntryEquipped, stepIndex, type Entry } from '../state/carousel';
-import { makeIcon } from './icon';
+import { makeImg } from './icon';
 import { prefersReducedMotion } from './effects';
 
 export interface WindowPanel { el: HTMLDivElement; open(): void; close(): void; refresh(): void; isOpen(): boolean }
@@ -21,12 +21,10 @@ export function createWindowPanel(opts: {
   el.dataset.slot = category.id;
   el.style.setProperty('--tabY', String(category.tabY));
 
-  const head = makeIcon(category.icon, 'window-icon');
-
   const prev = document.createElement('button');
   prev.className = 'arrow prev pressable';
   prev.setAttribute('aria-label', 'Previous');
-  prev.append(makeIcon('assets/icons/arrow-left.svg'));
+  prev.append(makeImg('assets/ui/btn-arrow-left.png'));
 
   const preview = document.createElement('div');
   preview.className = 'preview';
@@ -35,11 +33,11 @@ export function createWindowPanel(opts: {
   const next = document.createElement('button');
   next.className = 'arrow next pressable';
   next.setAttribute('aria-label', 'Next');
-  next.append(makeIcon('assets/icons/arrow-right.svg'));
+  next.append(makeImg('assets/ui/btn-arrow-right.png'));
 
-  const carousel = document.createElement('div');
-  carousel.className = 'carousel';
-  carousel.append(prev, preview, next);
+  const arrows = document.createElement('div');
+  arrows.className = 'arrows';
+  arrows.append(prev, next);
 
   const dots = document.createElement('div');
   dots.className = 'dots';
@@ -54,9 +52,10 @@ export function createWindowPanel(opts: {
   const apply = document.createElement('button');
   apply.className = 'apply pressable';
   apply.setAttribute('aria-label', 'Put on');
-  apply.append(makeIcon('assets/icons/check.svg'));
+  const applyImg = makeImg('assets/ui/btn-apply.png');
+  apply.append(applyImg);
 
-  el.append(head, carousel, dots, apply);
+  el.append(preview, arrows, dots, apply);
 
   function render(direction: -1 | 0 | 1) {
     const entry = entries[index];
@@ -65,7 +64,7 @@ export function createWindowPanel(opts: {
     if (entry.kind === 'none') {
       const none = document.createElement('div');
       none.className = 'none-entry';
-      none.append(makeIcon('assets/icons/none.svg'));
+      none.append(makeImg('assets/ui/btn-none.png'));
       preview.append(none);
       preview.setAttribute('aria-label', 'None');
     } else {
@@ -86,7 +85,9 @@ export function createWindowPanel(opts: {
   }
 
   function paintState(entry: Entry) {
-    apply.classList.toggle('done', isEntryEquipped(entry, getEquipped()));
+    const done = isEntryEquipped(entry, getEquipped());
+    apply.classList.toggle('done', done);
+    applyImg.src = done ? 'assets/ui/btn-applied.png' : 'assets/ui/btn-apply.png';
     dotEls.forEach((d, i) => d.classList.toggle('current', i === index));
   }
 

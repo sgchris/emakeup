@@ -26,9 +26,10 @@ sys.path.insert(0, str(HERE))
 
 from PIL import Image  # noqa: E402
 
+import landmarks  # noqa: E402
 import qa  # noqa: E402
 from common import (CH, CW, DATA_DIR, PUBLIC_DOLLS, REPO_ROOT, WORK_DIR, Master, extract_slot,  # noqa: E402
-                    generated_items, load_catalog, load_index, prepare, recolor_layer, rois_of, slugify,
+                    generated_items, load_catalog, load_index, painted_items, prepare, recolor_layer, rois_of, slugify,
                     thumbnail, to_game_layer, validate_catalog)
 
 PREVIEW_DIR = REPO_ROOT / ".preview"
@@ -119,6 +120,19 @@ def slice_doll(name: str, src: Path | None = None, allow_failures: bool = False,
             save_item(item, result["layer"], spec)
             r = result["reg"]
             print(f"  ok  {item['id']}  (render {fname}; aligned: scale {r['scale']}, shift {r['dx']:.0f},{r['dy']:.0f})")
+
+    painted = painted_items(catalog)
+    if painted:                              # lips / eyelids / nails: painted offline from the master's landmarks
+        masks = landmarks.load_masks(master, catalog, src)
+        for item in painted:
+            pt = item["paint"]
+            mask = masks[pt["target"]]
+            if not mask.any():
+                skipped.append(f"{item['id']} (no {pt['target']} found on the master doll; see {src / 'landmarks'})")
+                continue
+            layer = landmarks.paint_layer(master, mask, pt["color"], pt["finish"], seed=item["id"])
+            save_item(item, layer, cats[item["slot"]])
+            print(f"  ok  {item['id']}  (painted {pt['target']} {pt['color']})")
 
     for item in catalog["items"]:            # recoloured items: re-tint the base item's layer
         rc = item.get("recolor")

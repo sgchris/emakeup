@@ -6,7 +6,7 @@ import { loadEquipped, resetEquipped, saveEquipped, saveLastDoll, type StorageLi
 import { createDollView } from './dollView';
 import { playBounce, playSparkle } from './effects';
 import { createHoldButton } from './holdButton';
-import { makeIcon } from './icon';
+import { makeImg } from './icon';
 import { preloadImages } from './preload';
 import type { Screen } from './screen';
 import { createWindowPanel, type WindowPanel } from './windowPanel';
@@ -30,9 +30,9 @@ export function renderGameScreen(root: HTMLElement, ctx: {
   const home = document.createElement('button');
   home.className = 'btn-home pressable';
   home.setAttribute('aria-label', 'Home');
-  home.append(makeIcon('assets/icons/home.svg'));
+  home.append(makeImg('assets/ui/btn-home.png'));
   const reset = createHoldButton({
-    icon: 'assets/icons/reset.svg', label: 'Reset', durationMs: 2000,
+    icon: 'assets/ui/btn-reset.png', label: 'Reset', durationMs: 2000,
     onComplete: () => {
       equipped = resetEquipped(storage, doll, categories);
       setOpen(null);
@@ -89,7 +89,7 @@ export function renderGameScreen(root: HTMLElement, ctx: {
     tab.dataset.slot = cat.id;
     tab.setAttribute('aria-label', cat.name);
     tab.style.setProperty('--tabY', String(cat.tabY));
-    tab.append(makeIcon(cat.icon));
+    tab.append(makeImg(cat.icon));
     tab.addEventListener('click', () => setOpen(openSlot === cat.id ? null : cat.id));
     (cat.side === 'left' ? left : right).append(tab);
     tabs.set(cat.id, tab);

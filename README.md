@@ -43,7 +43,8 @@ it in the deployed folder and reload the browser - no rebuild needed.
 public/data/manifest.json          list of dolls (shown in this order on the first screen)
 public/data/categories.json        the 10 tabs: id, icon, side (left/right), tabY (0..1), required
 public/data/dolls/<id>.json        one file per doll: base layers, defaults, focus points, all items
-public/assets/icons/               tab and button icons (SVG drawn with currentColor)
+public/assets/ui/                  tab and button pictures (PNG, sliced from art-source/ui/ by tools/ui-slice/slice_ui.py)
+public/assets/icons/               old SVG icons (no longer used by the app; still written by generate-art)
 public/assets/dolls/<id>/          layer images, thumbs/ (carousel pictures), portrait
 ```
 
@@ -75,25 +76,37 @@ Run **one command**: `python tools/doll-pipeline/generate_new_doll.py`. It does 
 1. Asks for the name and looks (skin, body, face, eyes; they fill the `{{PLACEHOLDERS}}` of the generic template
    `tools/doll-pipeline/PROMPTS.md`), generates the bald **master doll** (and pauses so you can check it), then the
    **try-on renders**: the doll wearing several items at once. To keep the cost down:
-   - **Batched slots:** items of *different* categories whose body zones cannot overlap share one render (hair + shoes +
-     nails, top + eyeshadow + lipstick, bottom + necklace, dress + earrings; the groups and zones are in `catalog.json`,
-     `validate_catalog` rejects overlapping zones). Each item is still cut out of its own zone only. ~20 renders
-     instead of ~50.
-   - **Recoloured makeup:** lipstick, eyeshadow and nail colours are drawn once (base item) and the other colours are
-     derived by re-tinting it (`"recolor"` in `catalog.json`), which also keeps the shapes identical.
-   - **Partial retries:** every item is checked on its own; only the items that fail are drawn again, in a smaller
-     render (up to 3 attempts).
+   - **Batched slots:** items of *different* categories whose body zones cannot overlap share one render (hair + shoes,
+     top alone, bottom + necklace, dress + earrings; the groups and zones are in `catalog.json`, `validate_catalog`
+     rejects overlapping zones). Each item is still cut out of its own zone only. Hair, top, dress and necklace all
+     overlap each other, so 5 items of each means at least 20 renders: use fewer items per category to spend less.
+   - **Painted cosmetics (no AI):** lipstick, eyeshadow and nail colours are *painted offline* from the master doll
+     (`landmarks.py`: lips found by colour, eyelids above the lash line, nails at the fingertips, Pillow + numpy only,
+     `"paint"` in `catalog.json`). The masks are saved in `art-source/doll-<name>/landmarks/` (white = painted area, edit
+     them in any image editor; review with `python tools/doll-pipeline/landmarks.py --name <name>`). Zero API calls.
+   - **1K renders:** game layers are 1000x1500, so `OPENROUTER_RESOLUTION=1K` (the default) is enough.
+   - **Cheap, informed retries:** every item is checked on its own; an item that fails is drawn again once (2 attempts),
+     and the prompt says exactly what was wrong ("the garment must cover the tank-top straps..."). If 3 items of one
+     category fail for the same reason, that category is paused instead of burning money on it.
+   - **Spend control:** `--max-cost 1.50` stops before the budget is exceeded, `--pilot` draws one item per category
+     (4 renders) first so a prompt or gate problem shows up for cents, then `--skip-existing --yes` finishes the doll.
+     The cost of every render is kept in `renders/_index.json`; the end of a run reports how much went to renders
+     where nothing was accepted.
+   - **Rescue instead of redraw:** `--rejudge` re-checks every image on disk (also `*.rejected.png`) with the current
+     quality gate and accepts what passes now, so a gate fix never costs a new generation.
 
    Output goes to `art-source/doll-<name>/` (not served by the game); `renders/_index.json` records which render each
    accepted item comes from. Automatic quality gates (`qa.py`): doll unchanged, flat green background, hair left/right
-   symmetric, tops/bottoms/dresses cover the body, shoes sit on the feet, nothing outside an item's zone.
+   symmetric, tops/bottoms/dresses hide the master's tank top / boxers (also the straps), shoes sit on the feet, nothing
+   outside an item's zone. White garments on the white tank top are completed automatically (`fill_white`).
 2. **Slices** the renders into game layers by subtracting the bare master doll (so garments fit her body and show only
-   their outer front surface), re-tints the recoloured items, writes layers + thumbnails to
+   their outer front surface), paints the lipstick/eyeshadow/nail colours, writes layers + thumbnails to
    `public/assets/dolls/doll-<name>/`, the doll JSON and the manifest entry, and contact sheets to `.preview/`.
 3. Runs `npm run validate-data`.
 
 Useful options: `--items hair-purple-buns,shoes` redraws only those items (item ids, categories or render groups);
-`--slice-only` re-slices without calling the API; `--dry-run --show-prompts` prints the prompts without calling the API;
+`--slice-only` re-slices without calling the API (it also repaints the cosmetics); `--rejudge` re-checks images already
+on disk for free; `--pilot`, `--max-cost USD`; `--dry-run --show-prompts` prints the prompts without calling the API;
 `--no-slice`, `--allow-failures`, `--skip-existing`, `--help` for the rest. Look at the contact sheets in `.preview/`
 (hair symmetry, fit of tops/bottoms/shoes), then `npm run dev`.
 

@@ -4,81 +4,81 @@
     {
       "id": "hair",
       "name": "Hair",
-      "icon": "assets/icons/hair.svg",
+      "icon": "assets/ui/tab-hair.png",
       "side": "left",
-      "tabY": 0.08,
+      "tabY": 0.1,
       "required": true
     },
     {
       "id": "eyeshadow",
       "name": "Eyeshadow",
-      "icon": "assets/icons/eyeshadow.svg",
+      "icon": "assets/ui/tab-eyeshadow.png",
       "side": "left",
-      "tabY": 0.19,
+      "tabY": 0.3,
       "required": false
     },
     {
       "id": "lipstick",
       "name": "Lipstick",
-      "icon": "assets/icons/lipstick.svg",
-      "side": "right",
-      "tabY": 0.19,
-      "required": false
-    },
-    {
-      "id": "nails",
-      "name": "Nails",
-      "icon": "assets/icons/nails.svg",
-      "side": "right",
-      "tabY": 0.72,
-      "required": false
-    },
-    {
-      "id": "bottom",
-      "name": "Bottoms",
-      "icon": "assets/icons/bottom.svg",
-      "side": "left",
-      "tabY": 0.58,
-      "required": false
-    },
-    {
-      "id": "top",
-      "name": "Tops",
-      "icon": "assets/icons/top.svg",
-      "side": "left",
-      "tabY": 0.38,
-      "required": false
-    },
-    {
-      "id": "dress",
-      "name": "Dresses",
-      "icon": "assets/icons/dress.svg",
-      "side": "right",
-      "tabY": 0.5,
-      "required": false
-    },
-    {
-      "id": "shoes",
-      "name": "Shoes",
-      "icon": "assets/icons/shoes.svg",
-      "side": "left",
-      "tabY": 0.86,
-      "required": false
-    },
-    {
-      "id": "necklace",
-      "name": "Necklaces",
-      "icon": "assets/icons/necklace.svg",
+      "icon": "assets/ui/tab-lipstick.png",
       "side": "right",
       "tabY": 0.3,
       "required": false
     },
     {
+      "id": "nails",
+      "name": "Nails",
+      "icon": "assets/ui/tab-nails.png",
+      "side": "right",
+      "tabY": 0.9,
+      "required": false
+    },
+    {
+      "id": "bottom",
+      "name": "Bottoms",
+      "icon": "assets/ui/tab-bottom.png",
+      "side": "left",
+      "tabY": 0.7,
+      "required": false
+    },
+    {
+      "id": "top",
+      "name": "Tops",
+      "icon": "assets/ui/tab-top.png",
+      "side": "left",
+      "tabY": 0.5,
+      "required": false
+    },
+    {
+      "id": "dress",
+      "name": "Dresses",
+      "icon": "assets/ui/tab-dress.png",
+      "side": "right",
+      "tabY": 0.7,
+      "required": false
+    },
+    {
+      "id": "shoes",
+      "name": "Shoes",
+      "icon": "assets/ui/tab-shoes.png",
+      "side": "left",
+      "tabY": 0.9,
+      "required": false
+    },
+    {
+      "id": "necklace",
+      "name": "Necklaces",
+      "icon": "assets/ui/tab-necklace.png",
+      "side": "right",
+      "tabY": 0.5,
+      "required": false
+    },
+    {
       "id": "earrings",
       "name": "Earrings",
-      "icon": "assets/icons/earrings.svg",
+      "icon": "assets/ui/tab-earrings.png",
       "side": "right",
-      "tabY": 0.08,
+      "tabY": 0.1,
       "required": false
     }
   ]

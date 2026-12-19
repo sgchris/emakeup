@@ -10,14 +10,16 @@ script's questions and are substituted into the `{{PLACEHOLDERS}}`.
    *same image* with the doll wearing the requested items. The slicer then cuts every item out by subtracting the bare
    master doll. Because the items are drawn **on the doll**, they fit her body, show only their outer front surface
    (never an inside/back view), sit exactly where they belong and shoes are on her feet.
-   **Batching:** one render shows several items of *different* categories at once (e.g. hair + shoes + nails). Only
+   **Batching:** one render shows several items of *different* categories at once (e.g. hair + shoes). Only
    categories whose body zones cannot overlap share a render (`group` and `roi` in `catalog.json`, checked by
-   `validate_catalog`), so every item is still cut out of its own zone. This takes a doll from ~50 to ~20 renders.
-   **Recolour:** lipstick, eyeshadow and nail colours are not drawn again: one base colour is drawn and the others
-   are derived from it (`recolor` in `catalog.json`).
+   `validate_catalog`), so every item is still cut out of its own zone. Hair, top, dress and necklace zones overlap
+   each other, which is why a doll with 5 items per category needs at least 20 renders.
+   **Painted, not drawn:** lipstick, eyeshadow and nail colours are never sent to the generator: they are painted
+   offline from the master doll (`landmarks.py`, `"paint"` in `catalog.json`).
 3. Every render goes through automatic quality gates (`qa.py`): the doll must be unchanged, the background flat green,
-   hair left/right symmetric, tops/bottoms/dresses must cover the body, shoes must sit on the feet. A failed render is
-   regenerated automatically (up to 3 times).
+   hair left/right symmetric, tops/bottoms/dresses must hide the master's tank top / boxers, shoes must sit on the feet.
+   A rejected item is drawn once more with a short instruction describing what was wrong (`qa.advice`); the zone of each
+   item is also given to the generator as image percentages (`zone x ..%-..%, y ..%-..%`).
 
 ## Placeholders
 

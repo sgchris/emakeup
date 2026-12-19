@@ -19,6 +19,7 @@ import numpy as np  # noqa: E402
 from common import (GREEN, Master, _affine, extract, extract_slot, generated_items, load_catalog,  # noqa: E402
                     plan_batches, prepare, recolor_layer, render_name, rois_of, thumbnail, validate_catalog)
 import generate_new_doll as gen  # noqa: E402
+import landmarks  # noqa: E402
 
 W, H = 416, 624
 SKIN, WHITE, GREY = (222, 170, 130), (250, 250, 250), (170, 170, 175)
@@ -100,6 +101,31 @@ class PipelineTest(unittest.TestCase):
         short = lambda d: d.rectangle((140, 205, 276, 262), fill=(240, 90, 150))
         _, problems = self.run_item("top", short)
         self.assertTrue(any("cover the torso" in p for p in problems), problems)
+
+    def test_white_top_on_white_tank_has_no_holes(self):
+        """A white top with pink stripes sits on the white tank top: the white stripes do not
+        differ from the master, but they must still belong to the item (fill_white)."""
+        def striped(d):
+            d.rectangle((140, 205, 276, 345), fill=WHITE)
+            for y in range(212, 340, 24):
+                d.rectangle((140, y, 276, y + 8), fill=(240, 130, 170))
+        result, problems = self.run_item("top", striped)
+        self.assertEqual(problems, [])
+        self.assertTrue(result["mask"][226:232, 180:240].all(), "white stripe between pink ones must be in the mask")
+        self.assertFalse(result["mask"][226:232, 100:112].any(), "the green background must never be filled")
+
+    def test_thin_hoop_earrings_are_not_flagged_green(self):
+        """The hole inside a hoop and the antialiased edge are green-ish: that is not 'green on the item'."""
+        def hoops(d):
+            for cx in (146, 270):
+                d.ellipse((cx - 16, 140, cx + 16, 190), outline=(230, 180, 40), width=4)
+        _, problems = self.run_item("earrings", hoops)
+        self.assertEqual(problems, [])
+
+    def test_flat_shoes_leaving_the_foot_top_bare_are_accepted(self):
+        flats = lambda d: (d.rectangle((150, 560, 182, 596), fill=(240, 130, 170)),
+                           d.rectangle((234, 560, 266, 596), fill=(240, 130, 170)))
+        self.assertEqual(self.run_item("shoes", flats)[1], [])
 
     def test_nothing_drawn_rejected(self):
         _, problems = self.run_item("top", lambda d: None)
@@ -270,10 +296,19 @@ class CatalogTest(unittest.TestCase):
 
     def test_bad_recolor_is_detected(self):
         cat = copy.deepcopy(load_catalog())
-        next(i for i in cat["items"] if i["id"] == "lipstick-red")["recolor"]["from"] = "nails-pink"
+        cat["items"].append({"slot": "hair", "id": "hair-x", "name": "x", "description": "x",
+                             "recolor": {"from": "top-striped", "color": "#FF0000"}})      # base is another slot
         self.assertTrue(validate_catalog(cat))
 
-    def test_batching_draws_every_item_once_and_recolours_makeup(self):
+    def test_bad_paint_is_detected(self):
+        for bad in ({"target": "toes", "color": "#FF0000", "finish": "gloss"},
+                    {"target": "lips", "color": "red", "finish": "gloss"},
+                    {"target": "lips", "color": "#FF0000", "finish": "matte"}):
+            cat = copy.deepcopy(load_catalog())
+            next(i for i in cat["items"] if i["id"] == "lipstick-red")["paint"] = bad
+            self.assertTrue(validate_catalog(cat), bad)
+
+    def test_batching_draws_every_item_once_and_paints_makeup(self):
         cat = load_catalog()
         batches = plan_batches(cat)
         drawn = [i["id"] for b in batches for i in b.items]
@@ -283,8 +318,9 @@ class CatalogTest(unittest.TestCase):
         for b in batches:
             slots = [i["slot"] for i in b.items]
             self.assertEqual(len(slots), len(set(slots)), "one item per category in a render")
-        derived = {i["id"] for i in cat["items"] if "recolor" in i}
-        self.assertTrue(derived and not derived & set(drawn))
+        painted = {i["id"] for i in cat["items"] if "paint" in i}
+        self.assertTrue(painted and not painted & set(drawn), "lipstick/eyeshadow/nails are painted, never drawn")
+        self.assertEqual({i["slot"] for i in cat["items"] if "paint" in i}, {"lipstick", "eyeshadow", "nails"})
 
     def test_plan_for_selected_items_and_render_names(self):
         cat = load_catalog()
@@ -293,6 +329,156 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(sorted(i["id"] for b in batches for i in b.items), sorted(only))
         self.assertEqual(render_name("hair", ["a", "b"]), render_name("hair", ["b", "a"]))
         self.assertNotEqual(render_name("hair", ["a"]), render_name("hair", ["a", "b"]))
+
+
+class LandmarksTest(unittest.TestCase):
+    """Offline cosmetics on the synthetic doll (lips = pink blob on skin, nails = arm tips)."""
+
+    LIP = (225, 100, 110)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        im = make_master()
+        d = ImageDraw.Draw(im)
+        d.ellipse((188, 150, 228, 166), fill=cls.LIP)                       # the mouth
+        cls.path = Path(cls.tmp.name) / "master-doll.png"
+        im.save(cls.path)
+        cls.master = Master(cls.path)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_lips_found_by_colour_and_skin_is_not(self):
+        lips = landmarks.detect_lips(self.master, [0.40, 0.19, 0.60, 0.27])
+        self.assertGreater(lips[150:166, 188:228].mean(), 0.6)
+        self.assertEqual(int(lips[:140].sum()), 0)
+        self.assertEqual(int(lips[180:].sum()), 0)
+
+    def test_nails_sit_at_the_fingertips(self):
+        nails = landmarks.detect_nails(self.master, [[0.27, 0.50, 0.358, 0.66]])
+        ys, xs = np.nonzero(nails)
+        self.assertGreater(len(ys), 20)
+        self.assertTrue((xs >= 120).all() and (xs <= 150).all(), "inside the arm")
+        self.assertGreater(ys.min(), 300, "near the tip, not the wrist")
+
+    def test_paint_keeps_shape_and_uses_the_colour(self):
+        lips = landmarks.detect_lips(self.master, [0.40, 0.19, 0.60, 0.27])
+        layer = np.asarray(landmarks.paint_layer(self.master, lips, "#2060FF", "gloss"))
+        inside = layer[lips & (layer[..., 3] > 200)]
+        self.assertGreater(len(inside), 100)
+        self.assertGreater(inside[:, 2].mean(), inside[:, 0].mean() * 2, "blue, not the original red")
+        self.assertEqual(int(layer[~landmarks.morph(lips, "dilate", 7), 3].max()), 0, "nothing outside the mask")
+
+    def test_shimmer_fades_away_from_the_lash_line(self):
+        mask = np.zeros((self.master.h, self.master.w), dtype=bool)
+        mask[100:140, 100:200] = True                                        # 'crease' at row 100, 'lashes' at 139
+        layer = np.asarray(landmarks.paint_layer(self.master, mask, "#B08EEA", "shimmer", seed="x"))
+        self.assertGreater(layer[135:139, 100:200, 3].mean(), layer[101:105, 100:200, 3].mean() * 1.5)
+
+    def test_cached_masks_follow_the_master_file(self):
+        cat = load_catalog()
+        out = Path(self.tmp.name)
+        first = landmarks.load_masks(self.master, cat, out, targets=("lips",))
+        mask_file = out / "landmarks" / "lips.png"
+        self.assertTrue(mask_file.exists())
+        edited = Image.fromarray(np.zeros((self.master.h, self.master.w), dtype=np.uint8))   # a hand-made empty mask
+        edited.save(mask_file)
+        again = landmarks.load_masks(self.master, cat, out, targets=("lips",))
+        self.assertFalse(again["lips"].any(), "a hand-edited mask is kept while the master is unchanged")
+        other = Path(self.tmp.name) / "other-master.png"
+        make_master().save(other)
+        changed = landmarks.load_masks(Master(other), cat, out, targets=("lips",))
+        self.assertFalse(changed["lips"].any() and first["lips"].any() is False)
+
+
+class RetryAndBudgetHelpersTest(unittest.TestCase):
+    def test_advice_names_the_actual_failure(self):
+        a = qa.advice(["top does not cover the torso (hides only 80% of the white tank top)"])
+        self.assertIn("tank-top straps", a)
+        self.assertIn("symmetric", qa.advice(["hair is not left/right symmetric (symmetry 0.80 < 0.88)"]))
+        self.assertEqual(qa.advice([]), "")
+        self.assertEqual(qa.advice(["something unknown"]), "")
+
+    def test_failure_key_groups_repeated_failures(self):
+        k1 = qa.failure_key(["top does not cover the torso (hides only 80% of the white tank top)"])
+        k2 = qa.failure_key(["dress does not cover torso and hips (hides 70% of the tank top / 99% of the boxers)"])
+        self.assertEqual(k1, k2, "same reason in different items = same key (that is what pauses a category)")
+        self.assertEqual(qa.failure_key([]), "")
+
+    def test_pilot_draws_one_item_per_drawn_category(self):
+        cat = load_catalog()
+        ids = gen.pilot_ids(cat)
+        drawn_slots = {i["slot"] for i in generated_items(cat)}
+        self.assertEqual({i["slot"] for i in cat["items"] if i["id"] in ids}, drawn_slots)
+        self.assertEqual(len(ids), len(drawn_slots))
+        self.assertLessEqual(len(plan_batches(cat, ids)), 4, "a pilot is a handful of renders, not a full run")
+
+    def test_retry_prompt_carries_feedback_and_zone(self):
+        blocks = gen.parse_blocks(gen.DEFAULT_PROMPTS)
+        cat = load_catalog()
+        item = next(i for i in cat["items"] if i["id"] == "top-striped")
+        first = gen.tryon_prompt(blocks, cat, "Zoe", gen.default_answers(), [item])
+        retry = gen.tryon_prompt(blocks, cat, "Zoe", gen.default_answers(), [item], "- Striped Top: cover the torso")
+        self.assertIn("zone x 0%-100%", first)
+        self.assertNotIn("previous attempt", first)
+        self.assertIn("previous attempt was rejected", retry)
+        self.assertIn("cover the torso", retry)
+        self.assertNotIn("{{", retry)
+
+
+class GeneratorLoopTest(unittest.TestCase):
+    """The spend-control logic of generate_new_doll.main(), with a fake API that always returns the bare doll
+    (so every item is rejected as 'nothing was added')."""
+
+    def run_main(self, *argv, cost=0.10):
+        import contextlib
+        import io
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "doll-test"
+            out.mkdir()
+            make_master().save(out / "master-doll.png")
+            png = (out / "master-doll.png").read_bytes()
+            calls = []
+
+            def fake_generate(api_key, model, prompt, resolution, reference):
+                calls.append(prompt)
+                return png, {"cost": cost}
+
+            real, argv0 = gen.generate, sys.argv
+            gen.generate = fake_generate
+            os.environ["OPENROUTER_API_KEY"] = "test-key"
+            sys.argv = ["generate_new_doll.py", "--name", "Test", "--out", str(out), "--yes", "--no-slice", *argv]
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc = gen.main()
+            finally:
+                gen.generate, sys.argv = real, argv0
+            return rc, calls, buf.getvalue()
+
+    def test_budget_stops_spending(self):
+        rc, calls, text = self.run_main("--items", "top", "--max-cost", "0.25")
+        self.assertEqual(len(calls), 2, "0.10 + 0.10 spent; a third render would pass the 0.25 budget")
+        self.assertIn("budget $0.25 reached", text)
+        self.assertEqual(rc, 1)
+
+    def test_retry_carries_feedback_and_costs_are_reported(self):
+        rc, calls, text = self.run_main("--items", "top-striped")
+        self.assertEqual(len(calls), gen.MAX_QA_ATTEMPTS)
+        self.assertNotIn("previous attempt", calls[0])
+        self.assertIn("previous attempt was rejected", calls[1])
+        self.assertIn("2 API call(s), total cost: $0.200", text)
+        self.assertIn("$0.200 of it on renders where nothing was accepted", text)
+
+    def test_category_with_the_same_failure_over_and_over_is_paused(self):
+        rc, calls, text = self.run_main("--items", "top")                   # five tops, each rejected for the same reason
+        self.assertEqual(len(calls), gen.BREAKER_LIMIT * gen.MAX_QA_ATTEMPTS,
+                         "after 3 items failed the same way the remaining tops are not drawn")
+        self.assertIn("skipped", text)
+        self.assertEqual(rc, 1)
 
 
 if __name__ == "__main__":

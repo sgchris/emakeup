@@ -50,7 +50,9 @@ DEFAULT_PROMPTS = HERE / "PROMPTS.md"
 API_URL = "https://openrouter.ai/api/v1/images"
 DEFAULT_MODEL = "google/gemini-nano-banana-3"
 MAX_HTTP_ATTEMPTS = 3      # network / server errors per generation
-MAX_QA_ATTEMPTS = 3        # regenerations when the quality gate rejects an image
+MAX_QA_ATTEMPTS = 2        # try-on renders: one retry (with feedback) when the quality gate rejects an item
+MASTER_QA_ATTEMPTS = 3     # the master doll is the reference for everything, so it gets one more chance
+BREAKER_LIMIT = 3          # items of one category rejected for the SAME reason before the category is paused
 REQUEST_TIMEOUT = 300      # seconds; image generation can be slow
 ASPECT_RATIO = "2:3"
 
@@ -172,19 +174,33 @@ def base_values(blocks: dict[str, str], name: str, answers: dict[str, str]) -> d
             "TRYON_RULES": blocks["TRYON_RULES"]}
 
 
+def zone_hint(spec: dict) -> str:
+    """The item's zone in image percentages (doll height fraction v -> about 4% + 92% * v, see the master framing)."""
+    parts = []
+    for x0, v0, x1, v1 in spec["roi"]:
+        y0, y1 = max(0.0, 0.04 + 0.92 * v0), min(1.0, 0.04 + 0.92 * v1)
+        parts.append(f"x {x0:.0%}-{x1:.0%}, y {y0:.0%}-{y1:.0%} of the image")
+    return " and ".join(parts)
+
+
 def tryon_prompt(blocks: dict[str, str], catalog: dict, name: str, answers: dict[str, str],
-                 items: list[dict]) -> str:
-    """Prompt for one render that shows `items` (one per category at most) on the master doll."""
+                 items: list[dict], feedback: str = "") -> str:
+    """Prompt for one render that shows `items` (one per category at most) on the master doll.
+    `feedback` (retries only) says what was wrong with the previous attempt."""
     cats = catalog["categories"]
     slots = list(dict.fromkeys(i["slot"] for i in items))
     for slot in slots:
         if f"RULES:{slot}" not in blocks:
             raise SystemExit(f"PROMPTS.md has no 'RULES:{slot}' block")
-    listing = "\n".join(f"- {i['slot'].upper()} ({cats[i['slot']]['area']}): {i['name']} - {i['description']}"
-                        for i in items)
+    listing = "\n".join(f"- {i['slot'].upper()} ({cats[i['slot']]['area']}; zone {zone_hint(cats[i['slot']])}): "
+                        f"{i['name']} - {i['description']}" for i in items)
     values = {**base_values(blocks, name, answers), "ITEMS": listing,
               "ITEM_RULES": "\n\n".join(blocks[f"RULES:{slot}"] for slot in slots)}
-    return fill(blocks["TRYON"], values, "TRYON[" + ",".join(i["id"] for i in items) + "]")
+    text = fill(blocks["TRYON"], values, "TRYON[" + ",".join(i["id"] for i in items) + "]")
+    if feedback:
+        text += ("\n\nIMPORTANT - your previous attempt was rejected by an automatic check. Fix exactly this and keep "
+                 "everything else the same:\n" + feedback)
+    return text
 
 
 def build_steps(blocks: dict[str, str], catalog: dict, name: str, answers: dict[str, str],
@@ -311,6 +327,16 @@ def generate(api_key: str, model: str, prompt: str, resolution: str,
 # ---------------------------------------------------------------------------
 # Quality gate (needs Pillow + numpy)
 # ---------------------------------------------------------------------------
+def qa_advice(problems: list[str]) -> str:
+    import qa
+    return qa.advice(problems)
+
+
+def qa_failure_key(problems: list[str]) -> str:
+    import qa
+    return qa.failure_key(problems)
+
+
 def check_master_image(path: Path) -> list[str]:
     import qa
     return qa.check_master(path)
@@ -319,18 +345,8 @@ def check_master_image(path: Path) -> list[str]:
 def check_items(image_path: Path, master_path: Path, catalog: dict, items: list[dict]) -> dict[str, list[str]]:
     """Quality gate for one try-on render holding several items: {item id: problems ([] = accepted)}."""
     import qa
-    from common import Master, extract_slot, prepare
-    from PIL import Image
-    master = Master(master_path)
-    try:
-        prep = prepare(Image.open(image_path), master, rois_of(catalog, items))
-    except ValueError as e:
-        return {i["id"]: [str(e)] for i in items}
-    out: dict[str, list[str]] = {}
-    for item in items:
-        spec = catalog["categories"][item["slot"]]
-        out[item["id"]] = qa.check_item(master, extract_slot(prep, master, spec), item["slot"], spec)
-    return out
+    from common import Master
+    return qa.check_render(image_path, Master(master_path), catalog, items)
 
 
 # ---------------------------------------------------------------------------
@@ -346,6 +362,14 @@ def parse_only(value: str | None, valid: set[int]) -> set[int] | None:
     return wanted
 
 
+def pilot_ids(catalog: dict) -> set[str]:
+    """One drawn item per category: enough to see whether prompts and the quality gate work for every kind of item."""
+    first: dict[str, str] = {}
+    for item in generated_items(catalog):
+        first.setdefault(item["slot"], item["id"])
+    return set(first.values())
+
+
 def select_item_ids(value: str | None, catalog: dict) -> set[str] | None:
     """--items hair,top-striped,shoes : item ids, category ids or render groups (+ 'master').
     Returns the ids of the DRAWN items to generate (None = all). Recoloured items are derived
@@ -359,6 +383,10 @@ def select_item_ids(value: str | None, catalog: dict) -> set[str] | None:
         if not token or token == "master":
             continue
         by_id = [i for i in catalog["items"] if i["id"] == token]
+        painted_slots = {i["slot"] for i in catalog["items"] if "paint" in i}
+        if (by_id and "paint" in by_id[0]) or token in painted_slots:
+            raise SystemExit(f"--items: {token!r} is painted offline from the master doll (no AI, no cost); "
+                             f"re-run with --slice-only to repaint it")
         if by_id and "recolor" in by_id[0]:
             raise SystemExit(f"--items: {token!r} is derived by recolouring {by_id[0]['recolor']['from']!r}; "
                              f"regenerate that base item instead")
@@ -408,6 +436,16 @@ def main() -> int:
                     help="no questions: use default answers and do not pause after the master doll")
     ap.add_argument("--slice-only", action="store_true",
                     help="do not call the API: only slice the existing renders into the game (re-run after tuning)")
+    ap.add_argument("--max-cost", type=float, default=None, metavar="USD",
+                    help="stop before the API spend exceeds this many dollars (default: OPENROUTER_MAX_COST from .env, "
+                    "else no limit)")
+    ap.add_argument("--pilot", action="store_true",
+                    help="draw only ONE item per category first (about 4 renders): check the prompts and the quality gate "
+                    "cheaply; then finish the doll with --skip-existing")
+    ap.add_argument("--rejudge", action="store_true",
+                    help="no API calls: re-check every render on disk (also *.rejected.png) with the current quality "
+                    "gate, print the numbers and accept the items that pass now")
+    ap.add_argument("--no-rescue", action="store_true", help="with --rejudge: only report, do not change the index")
     ap.add_argument("--no-slice", action="store_true", help="only generate the images, do not slice them into the game")
     ap.add_argument("--allow-failures", action="store_true",
                     help="slicing: include items that fail the quality gate (for manual review)")
@@ -419,7 +457,12 @@ def main() -> int:
     load_env(REPO_ROOT / ".env")
     api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     model = os.environ.get("OPENROUTER_MODEL", "").strip() or DEFAULT_MODEL
-    resolution = os.environ.get("OPENROUTER_RESOLUTION", "2K").strip()
+    try:
+        max_cost = args.max_cost if args.max_cost is not None else float(os.environ.get("OPENROUTER_MAX_COST", "") or 0)
+    except ValueError:
+        print("OPENROUTER_MAX_COST must be a number (dollars).", file=sys.stderr)
+        return 1
+    resolution = os.environ.get("OPENROUTER_RESOLUTION", "1K").strip()   # game layers are 1000x1500: 1K is enough
     if not api_key and not args.dry_run:
         print("OPENROUTER_API_KEY is missing. Copy .env.example to .env in the repo root "
               "and put your key in it.", file=sys.stderr)
@@ -444,6 +487,10 @@ def main() -> int:
         raise SystemExit(f"Invalid doll name: {name!r}")
     out_dir = args.out or WORK_DIR / f"doll-{slug}"
     master_path = out_dir / "master-doll.png"
+    if args.rejudge:
+        from rejudge import rejudge
+        rejudge(out_dir, catalog, rescue=not args.no_rescue)
+        return 0
     if args.slice_only:
         return finish(name, out_dir, args)
 
@@ -452,6 +499,8 @@ def main() -> int:
     saved = out_dir / "doll.json"
     only_tokens = set(re.split(r"[,\s]+", (args.only or "").strip())) - {""}
     item_tokens = set(re.split(r"[,\s]+", (args.items or "").strip())) - {""}
+    if args.pilot and not item_tokens:
+        item_tokens = {"pilot"} | ({"master"} if not master_path.exists() else set())   # no master yet: draw it first
     master_requested = not (only_tokens or item_tokens) or "0" in only_tokens or "master" in item_tokens
     if args.yes or args.dry_run:
         answers = default_answers()
@@ -460,7 +509,7 @@ def main() -> int:
     else:
         answers = ask_all()
 
-    only_ids = select_item_ids(args.items, catalog)
+    only_ids = pilot_ids(catalog) if args.pilot and not args.items else select_item_ids(args.items, catalog)
     steps = build_steps(blocks, catalog, name, answers, only_ids)
     wanted = parse_only(args.only, {s.number for s in steps})
     todo = [s for s in steps
@@ -477,6 +526,7 @@ def main() -> int:
 
     n_items = sum(len(s.batch.items) for s in todo if s.batch)
     recolored = [i for i in catalog["items"] if "recolor" in i]
+    painted = [i for i in catalog["items"] if "paint" in i]
     already = [s.filename for s in todo if s.number == 0 and (out_dir / s.filename).exists()]
     already += [i["id"] for s in todo if s.batch for i in s.batch.items if accepted_ok(i)]
     if already and not args.skip_existing and not args.yes and not args.dry_run:
@@ -490,9 +540,12 @@ def main() -> int:
     print(f"Doll    : {name}")
     print(f"Prompts : {args.prompts}")
     print(f"Output  : {out_dir}")
-    print(f"Model   : {model}   resolution: {resolution or '(model default)'}")
+    print(f"Model   : {model}   resolution: {resolution or '(model default)'}"
+          + (f"   budget: ${max_cost:.2f}" if max_cost else "   budget: no limit (use --max-cost)"))
     print(f"Steps   : {len(todo)} ({'master + ' if todo[0].number == 0 else ''}"
           f"{sum(1 for s in todo if s.number)} try-on renders holding {n_items} items)")
+    if painted and not item_tokens:
+        print(f"Painted : {len(painted)} lipstick/eyeshadow/nail colours are painted offline from the master (not drawn)")
     if recolored and not item_tokens:
         print(f"Recolour: {len(recolored)} makeup/nail colours are derived from their base item when slicing (not drawn)")
     print("Answers : " + "; ".join(f"{k}={v}" for k, v in answers.items()))
@@ -510,21 +563,38 @@ def main() -> int:
 
     total = len(todo)
     total_cost = 0.0
+    wasted_cost = 0.0          # spent on renders where nothing was accepted
+    calls = 0
     failed: list[str] = []
     started = time.time()
+    breaker: dict[str, list[str]] = {}      # category -> failure keys of items that ran out of attempts
+    out_of_budget = False
 
-    def draw(prompt: str, reference: Path | None, candidate: Path) -> None:
-        """Call the API once (with network retries) and write the image to `candidate`."""
-        nonlocal total_cost
+    def over_budget() -> bool:
+        """True when one more render (priced like the average so far) would exceed --max-cost."""
+        if not max_cost:
+            return False
+        avg = total_cost / calls if calls else 0.0
+        return total_cost + avg > max_cost or total_cost >= max_cost
+
+    def breaker_open(slot: str) -> str:
+        keys = breaker.get(slot, [])
+        return next((k for k in set(keys) if keys.count(k) >= BREAKER_LIMIT), "")
+
+    def draw(prompt: str, reference: Path | None, candidate: Path) -> float:
+        """Call the API once (with network retries), write the image to `candidate`, return its cost in USD."""
+        nonlocal total_cost, calls
         t0 = time.time()
         image, usage = generate(api_key, model, prompt, resolution, reference)
         cost = usage.get("cost")
-        if isinstance(cost, (int, float)):
-            total_cost += cost
+        cost = float(cost) if isinstance(cost, (int, float)) else 0.0
+        total_cost += cost
+        calls += 1
         candidate.parent.mkdir(parents=True, exist_ok=True)
         candidate.write_bytes(image)
         print(f"  done in {time.time() - t0:.0f}s ({len(image) // 1024} KB)"
-              + (f", cost ${cost:.3f}" if isinstance(cost, (int, float)) else ""))
+              + (f", cost ${cost:.3f}, total ${total_cost:.3f}" if cost else ""))
+        return cost
 
     for idx, step in enumerate(todo, 1):
         items_txt = "" if not step.batch else f"\n  items: {', '.join(i['id'] for i in step.batch.items)}"
@@ -543,8 +613,12 @@ def main() -> int:
                 print(f"\n{label}\n  skipped (already exists)")
                 continue
             ok = False
-            for attempt in range(1, MAX_QA_ATTEMPTS + 1):
-                print(f"\n{label} -> {step.filename}\n  generating... (attempt {attempt}/{MAX_QA_ATTEMPTS}; this can take a minute)")
+            for attempt in range(1, MASTER_QA_ATTEMPTS + 1):
+                if over_budget():
+                    print(f"  budget ${max_cost:.2f} reached (spent ${total_cost:.3f}); stopping.")
+                    out_of_budget = True
+                    break
+                print(f"\n{label} -> {step.filename}\n  generating... (attempt {attempt}/{MASTER_QA_ATTEMPTS}; this can take a minute)")
                 candidate = target.with_suffix(".candidate.png")
                 try:
                     draw(step.prompt, None, candidate)
@@ -576,21 +650,41 @@ def main() -> int:
             continue
 
         # --- try-on render holding several items --------------------------------
+        if out_of_budget:
+            break
         index = load_index(renders_dir)
         pending = [i for i in step.batch.items if not (args.skip_existing and accepted_ok(i))]
         if not pending:
             print(f"\n{label}{items_txt}\n  skipped (all items already accepted)")
             continue
+        paused = [i for i in pending if breaker_open(i["slot"])]
+        if paused:                      # several items of this category failed for the same reason: stop paying for it
+            for i in paused:
+                print(f"\n{label}: {i['id']} skipped - {breaker_open(i['slot'])!r} rejected "
+                      f"{BREAKER_LIMIT} {i['slot']} items already; fix the prompt/gate first (see --rejudge)")
+            failed.extend(i["id"] for i in paused)
+            pending = [i for i in pending if i not in paused]
+            if not pending:
+                continue
+        feedback_by_id: dict[str, str] = {}
         for attempt in range(1, MAX_QA_ATTEMPTS + 1):
+            if over_budget():
+                print(f"\n  budget ${max_cost:.2f} reached (spent ${total_cost:.3f}); stopping before {label}.")
+                out_of_budget = True
+                break
             ids = [i["id"] for i in pending]
             fname = render_name(step.batch.group, ids)
-            prompt = step.prompt if len(pending) == len(step.batch.items) \
-                else tryon_prompt(blocks, catalog, name, answers, pending)
+            if attempt == 1 and len(pending) == len(step.batch.items):
+                prompt = step.prompt
+            else:
+                feedback = "\n".join(f"- {i['name']}: {feedback_by_id[i['id']]}" for i in pending
+                                     if feedback_by_id.get(i["id"]))
+                prompt = tryon_prompt(blocks, catalog, name, answers, pending, feedback)
             print(f"\n{label} -> renders/{fname}\n  items: {', '.join(ids)}\n"
                   f"  generating... (attempt {attempt}/{MAX_QA_ATTEMPTS}; this can take a minute)")
             candidate = renders_dir / (fname[:-4] + ".candidate.png")
             try:
-                draw(prompt, master_path, candidate)
+                cost = draw(prompt, master_path, candidate)
             except RuntimeError as e:
                 print(f"  FAILED: {e}")
                 for i in pending:
@@ -601,6 +695,9 @@ def main() -> int:
                 else check_items(candidate, master_path, catalog, pending)
             passed = [i for i in pending if not results[i["id"]]]
             rejected = [i for i in pending if results[i["id"]]]
+            index["costs"][fname] = round(index["costs"].get(fname, 0.0) + cost, 4)
+            if not passed:
+                wasted_cost += cost
             if passed:
                 candidate.replace(renders_dir / fname)
                 for k, f in list(index["accepted"].items()):      # items drawn in the file we just replaced
@@ -619,14 +716,23 @@ def main() -> int:
             for i in pending:
                 index["problems"][i["id"]] = results[i["id"]]
             save_index(renders_dir, index)
-            pending = rejected      # only what failed is drawn again (a smaller, easier render)
+            for i in rejected:
+                feedback_by_id[i["id"]] = qa_advice(results[i["id"]])
+            pending = rejected      # only what failed is drawn again, with feedback about what was wrong
             if not pending:
                 break
+        for i in pending:           # ran out of attempts (or budget): remember WHY, to pause a category that keeps failing
+            key = qa_failure_key(index["problems"].get(i["id"]) or [])
+            if key:
+                breaker.setdefault(i["slot"], []).append(key)
         failed.extend(i["id"] for i in pending)
 
     if args.dry_run:
         return 0
-    print(f"\nFinished in {time.time() - started:.0f}s. Total cost: ${total_cost:.3f}")
+    print(f"\nFinished in {time.time() - started:.0f}s. {calls} API call(s), total cost: ${total_cost:.3f}"
+          + (f" (${wasted_cost:.3f} of it on renders where nothing was accepted)" if wasted_cost else ""))
+    if out_of_budget:
+        print(f"Stopped at the ${max_cost:.2f} budget. Continue with: --skip-existing (raise --max-cost if needed).")
     if failed:
         print("Could not produce an accepted image for: " + ", ".join(failed))
         print("The last rejected attempts are saved as renders/*.rejected.png; re-run just those with "
@@ -635,7 +741,11 @@ def main() -> int:
             print("Slicing what was accepted so far...")
             finish(name, out_dir, args)
         return 1
-    print("All images generated.")
+    if args.pilot and not out_of_budget:
+        print("Pilot done: check the numbers above and the contact sheets in .preview/. If they look right, draw the "
+              "rest with:  python tools/doll-pipeline/generate_new_doll.py --name " + name + " --skip-existing --yes")
+    elif not out_of_budget:
+        print("All images generated.")
     return finish(name, out_dir, args)
 
 if __name__ == "__main__":

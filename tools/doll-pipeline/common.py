@@ -51,8 +51,13 @@ class Batch:
 
 
 def generated_items(catalog: dict) -> list[dict]:
-    """Items that need an AI render (everything except recolored ones)."""
-    return [i for i in catalog["items"] if "recolor" not in i]
+    """Items that need an AI render (everything except recoloured and offline-painted ones)."""
+    return [i for i in catalog["items"] if "recolor" not in i and "paint" not in i]
+
+
+def painted_items(catalog: dict) -> list[dict]:
+    """Items painted offline from the master doll's landmarks (lips, eyelids, nails): see landmarks.py."""
+    return [i for i in catalog["items"] if "paint" in i]
 
 
 def plan_batches(catalog: dict, only_ids: set[str] | None = None) -> list[Batch]:
@@ -76,6 +81,25 @@ def render_name(group: str, item_ids: list[str]) -> str:
     """File name (without folder) of the render holding exactly these items."""
     digest = hashlib.sha1(",".join(sorted(item_ids)).encode("utf-8")).hexdigest()[:6]
     return f"{group}-{digest}.png"
+
+
+def render_name_lookup(catalog: dict) -> dict[str, list[dict]]:
+    """{render file name: items} for every item combination plan_batches could ever put in one render
+    (one drawn item per slot of a group). Lets us recognise old/rejected/candidate files by their name."""
+    import itertools
+    cats = catalog["categories"]
+    groups: dict[str, list[str]] = {}
+    for slot in catalog["order"]:
+        groups.setdefault(cats[slot]["group"], []).append(slot)
+    drawn = generated_items(catalog)
+    found: dict[str, list[dict]] = {}
+    for group, slots in groups.items():
+        per_slot = [[None] + [i for i in drawn if i["slot"] == s] for s in slots]
+        for combo in itertools.product(*per_slot):
+            items = [i for i in combo if i]
+            if items:
+                found[render_name(group, [i["id"] for i in items])] = items
+    return found
 
 
 def rois_of(catalog: dict, items: list[dict]) -> list[list[float]]:
@@ -112,6 +136,16 @@ def validate_catalog(catalog: dict) -> list[str]:
         ids.add(item["id"])
         if item["slot"] not in cats:
             problems.append(f"item {item['id']}: unknown slot {item['slot']!r}")
+        pt = item.get("paint")
+        if pt:
+            if pt.get("target") not in ("lips", "eyelids", "nails"):
+                problems.append(f"item {item['id']}: paint.target must be lips, eyelids or nails")
+            if pt.get("finish") not in ("gloss", "shimmer"):
+                problems.append(f"item {item['id']}: paint.finish must be gloss or shimmer")
+            if not (isinstance(pt.get("color"), str) and len(pt["color"]) == 7 and pt["color"][0] == "#"):
+                problems.append(f"item {item['id']}: paint.color must look like #RRGGBB")
+            if "recolor" in item:
+                problems.append(f"item {item['id']}: use either 'paint' or 'recolor', not both")
         rc = item.get("recolor")
         if rc:
             base = by_id.get(rc["from"])
@@ -123,12 +157,13 @@ def validate_catalog(catalog: dict) -> list[str]:
 
 
 # --- render index (art-source/doll-<name>/renders/_index.json) -------------
-# {"renders": {file: [item ids requested in it]}, "accepted": {item id: file}, "problems": {item id: [...]}}
+# {"renders": {file: [item ids requested in it]}, "accepted": {item id: file}, "problems": {item id: [...]},
+#  "costs": {file: USD spent on API calls that produced/replaced that file}}
 def load_index(renders_dir: Path) -> dict:
     p = renders_dir / "_index.json"
     data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     return {"renders": data.get("renders", {}), "accepted": data.get("accepted", {}),
-            "problems": data.get("problems", {})}
+            "problems": data.get("problems", {}), "costs": data.get("costs", {})}
 
 
 def save_index(renders_dir: Path, index: dict) -> None:
@@ -181,6 +216,30 @@ class Master:
     def row(self, v: float) -> int:
         """Pixel row for a height fraction v (0 = top of head, 1 = soles)."""
         return int(round(self.top + v * (self.bottom - self.top)))
+
+    def _body_pixels(self) -> tuple[np.ndarray, np.ndarray]:
+        rgb = np.asarray(self.raw, dtype=np.int16)
+        return rgb.min(axis=2), rgb.max(axis=2)
+
+    def tank_mask(self) -> np.ndarray:
+        """Pixels of the master's white tank top (near-white, on the body, below the chin)."""
+        if not hasattr(self, "_tank"):
+            mn, mx = self._body_pixels()
+            m = (mn > 205) & (mx - mn < 35) & (np.asarray(self.rgba.getchannel("A")) > 200)
+            m[: self.row(0.27)] = False          # below the chin (the eyes' whites are above)
+            m[self.row(0.64):] = False
+            self._tank = m
+        return self._tank
+
+    def boxer_mask(self) -> np.ndarray:
+        """Pixels of the master's light-grey boxer shorts (unsaturated mid-grey, on the body, below the waist)."""
+        if not hasattr(self, "_boxers"):
+            mn, mx = self._body_pixels()
+            m = (mn > 110) & (mx < 215) & (mx - mn < 30) & (np.asarray(self.rgba.getchannel("A")) > 200)
+            m[: self.row(0.50)] = False
+            m[self.row(0.75):] = False
+            self._boxers = m
+        return self._boxers
 
     def roi_mask(self, rects: list[list[float]], size: tuple[int, int] | None = None) -> np.ndarray:
         """Boolean mask of the union of rects [x0, v0, x1, v1] (x: canvas fraction, v: doll height fraction)."""
@@ -304,6 +363,21 @@ def prepare(render: Image.Image, master: Master, rois: list[list[float]]) -> dic
             "keyed_alpha": np.asarray(keyed.getchannel("A")), "keyed": keyed}
 
 
+def _fill_white_gaps(mask: np.ndarray, aligned: Image.Image, master: Master, roi: np.ndarray) -> np.ndarray:
+    """White garment parts (stripes, collars, white skirts) sit on the white tank top, so the
+    difference to the master is ~0 there and the mask gets holes. Fill the pixels that are
+    white in BOTH the master tank top and the render and lie between two item pixels of the
+    same row. (Skin at the neckline, the green between arm and body and the arms are not
+    white, so they are never filled.)"""
+    al = np.asarray(aligned.convert("RGB"), dtype=np.int16)
+    mn, mx = al.min(axis=2), al.max(axis=2)
+    white = (mn > 205) & (mx - mn < 35)
+    cand = master.tank_mask() & white & roi & ~mask
+    left = np.maximum.accumulate(mask, axis=1)
+    right = np.maximum.accumulate(mask[:, ::-1], axis=1)[:, ::-1]
+    return mask | (cand & left & right)
+
+
 def extract_slot(prep: dict, master: Master, spec: dict) -> dict:
     """Cut one worn item (its own zone only) out of a prepared render.
 
@@ -314,6 +388,8 @@ def extract_slot(prep: dict, master: Master, spec: dict) -> dict:
     mask_img = mask_img.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))   # open: drop specks
     mask_img = mask_img.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))   # close: small gaps
     mask = np.asarray(mask_img) > 127
+    if spec.get("fill_white"):
+        mask = _fill_white_gaps(mask, prep["aligned"], master, roi)
     mask = _fill_holes(mask) & roi & (prep["keyed_alpha"] > 40)
     alpha = Image.fromarray(mask.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(1.2))
     alpha = ImageChops.multiply(alpha, prep["keyed"].getchannel("A"))

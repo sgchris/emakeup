@@ -1,4 +1,4 @@
-import { makeIcon } from './icon';
+import { makeImg } from './icon';
 
 /** Press-and-hold button with a pink ring that fills clockwise. A tap only wiggles the icon. */
 export function createHoldButton(opts: { icon: string; label: string; durationMs: number; onComplete: () => void }): HTMLButtonElement {
@@ -6,7 +6,7 @@ export function createHoldButton(opts: { icon: string; label: string; durationMs
   const btn = document.createElement('button');
   btn.className = 'hold';
   btn.setAttribute('aria-label', label);
-  const iconEl = makeIcon(icon);
+  const iconEl = makeImg(icon);
   btn.append(iconEl);
   btn.insertAdjacentHTML('beforeend',
     '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#FF7EB6" ' +

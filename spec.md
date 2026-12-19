@@ -304,15 +304,15 @@ On entering a doll screen:
 | 96px   |                                          | 96px     |
 +--------+------------------------------------------+----------+
 ```
-- **Header:** height 72 px, full width. `home` icon button (64×64) at left (16 px from edge); `reset` hold-button (64×64) at right (16 px from edge).
-- **Tab area:** everything below the header; height `H = viewportHeight − 72` (min 648). Left and right **tab columns** are 96 px wide, full tab-area height, over the background (no panel fill).
-- **Tab:** 60 × 60 px circle, white fill, 4 px `--pink-light` border, the category icon (36 × 36) centred. A tab's vertical centre is at `tabY × H` from the top of the tab area, horizontally centred in its column. **Active** tab: fill `--pink`, border `--pink`, icon turned white (use a CSS filter or a second icon colour; the icon SVGs use `currentColor`). Tap feedback: scale 0.92 for 100 ms.
+- **Header:** height 96 px, full width. `home` picture button (88×88) at left (20 px from edge); `reset` hold-button (88×88) at right (20 px from edge).
+- **Tab area:** everything below the header; height `H = viewportHeight − 96` (min 624). Left and right **tab columns** are 128 px wide, full tab-area height, over the background (no panel fill).
+- **Tab:** 112 × 112 px round candy button; the full-colour category picture (`assets/ui/tab-<id>.png`) is the whole button. A tab's vertical centre is at `tabY × H` from the top of the tab area, horizontally centred in its column. **Active** tab: scaled 1.08 with a white ring and pink glow (CSS only). Tap feedback: scale 0.92 for 100 ms.
 - **Doll stage:** the middle region. The doll container has the doll's canvas aspect ratio (600:1200 = 1:2), height `H − 16 px`, centred horizontally, 8 px below the header. At the minimum viewport (1024×720): doll height 632, width 316.
-- Tab positions per category are defined in `categories.json` (section 10.1). Minimum vertical spacing between tab centres on the same side is 0.11 (≥ 71 px at the minimum height), so tabs never overlap.
+- Tab positions per category are defined in `categories.json` (section 10.1). Minimum vertical spacing between tab centres on the same side is 0.20 (≥ 125 px at the minimum height), so tabs never overlap.
 
 ### 7.3 Floating window
-- Size: **260 px wide × 440 px tall**, white fill `#FFFFFF` at 96% opacity, 24 px corner radius, 4 px `--pink-light` border, soft shadow (`0 8px 24px rgba(90,58,107,.25)`).
-- Position: horizontally adjacent to the tab column on the tab's side: left side → `left: 96px`; right side → `right: 96px`. Vertically: `top = clamp(tabCenterY − 220, 16, H − 440 − 16)` within the tab area. (So the shoes window sits low, the hair window high.)
+- Size: **216 px wide × 540 px tall**, white fill `#FFFFFF` at 96% opacity, 24 px corner radius, 4 px `--pink-light` border, soft shadow (`0 8px 24px rgba(90,58,107,.25)`).
+- Position: horizontally adjacent to the tab column on the tab's side: left side → `left: 128px`; right side → `right: 128px`. Vertically: `top = clamp(tabCenterY − 270, 16, H − 540 − 16)` within the tab area. (So the shoes window sits low, the hair window high.)
 - Stacked above the doll (z-index above doll, below header).
 - **Opening/closing animation:** closed state = translated 340 px toward its own screen edge (left window: `translateX(-340px)`, right window: `translateX(+340px)`) and `opacity: 0`; open state = `translateX(0)`, `opacity: 1`. Transition 300 ms, `cubic-bezier(.2,.8,.2,1)` for opening; 250 ms `ease-in` for closing. Closed windows have `visibility: hidden` after the transition and `pointer-events: none`.
 - **Only one window is open at a time.**
@@ -340,8 +340,8 @@ On entering a doll screen:
 - **Arrows:** left/right arrows move one entry; the list **wraps around** (after the last comes the first). Content swaps with a 150 ms horizontal slide+fade. Arrow tap feedback as for tabs.
 - Swipe left/right on the preview also moves (nice-to-have; arrows are the required mechanism).
 - **Dots:** one dot per entry; the current is filled `--pink`, others `--pink-light`. If the list has more than 12 entries (including the NONE entry), the dots row is hidden. (The MVP maximum is 7 entries.)
-- **V button:** green circle (`--green`) with a white check mark.
-  - If the shown entry is **already equipped** (or is NONE and the slot is already empty): the V is rendered in a "done" state — filled with a darker green plus a thin white ring, and tapping it does nothing.
+- **V button:** 104 px teal candy button with a white check mark (`assets/ui/btn-apply.png`).
+  - If the shown entry is **already equipped** (or is NONE and the slot is already empty): the V is swapped for the gold-star "done" picture (`assets/ui/btn-applied.png`), and tapping it does nothing.
   - Otherwise tapping applies it: `equip(...)` for an item, `remove(...)` for NONE. The doll updates immediately, state is saved (section 6.2), the effects of section 7.7 play. The window **stays open** (the child may keep browsing).
   - After applying, the V button switches to the "done" state.
 - Browsing with arrows **never** changes the doll. Only the V does. (Per owner: the item appears on the doll only after V.)
@@ -445,16 +445,16 @@ Tab area height `H` fractions. Left column (top→bottom) and right column (top�
 
 | id | name | side | tabY | required |
 |----|------|------|------|----------|
-| `hair` | Hair | left | 0.08 | true |
-| `eyeshadow` | Eyeshadow | left | 0.19 | false |
-| `top` | Tops | left | 0.38 | false |
-| `bottom` | Bottoms | left | 0.58 | false |
-| `shoes` | Shoes | left | 0.86 | false |
-| `earrings` | Earrings | right | 0.08 | false |
-| `lipstick` | Lipstick | right | 0.19 | false |
-| `necklace` | Necklaces | right | 0.30 | false |
-| `dress` | Dresses | right | 0.50 | false |
-| `nails` | Nails | right | 0.72 | false |
+| `hair` | Hair | left | 0.10 | true |
+| `eyeshadow` | Eyeshadow | left | 0.30 | false |
+| `top` | Tops | left | 0.50 | false |
+| `bottom` | Bottoms | left | 0.70 | false |
+| `shoes` | Shoes | left | 0.90 | false |
+| `earrings` | Earrings | right | 0.10 | false |
+| `lipstick` | Lipstick | right | 0.30 | false |
+| `necklace` | Necklaces | right | 0.50 | false |
+| `dress` | Dresses | right | 0.70 | false |
+| `nails` | Nails | right | 0.90 | false |
 
 Category array order in `categories.json` (used for ties and conflicts): hair, eyeshadow, lipstick, nails, bottom, top, dress, shoes, necklace, earrings.
 

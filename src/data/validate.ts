@@ -56,7 +56,7 @@ export function validateManifest(raw: unknown, file: string): { value: Manifest 
   return { value: { schemaVersion: 1, categories: raw.categories as string, dolls }, issues: c.issues };
 }
 
-const MIN_TAB_GAP = 0.11;
+const MIN_TAB_GAP = 0.2; // 112 px tabs on a 624 px tab area
 
 export function validateCategories(raw: unknown, file: string): { value: Category[] | null; issues: Issue[] } {
   const c = new Collector(file);

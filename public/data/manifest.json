@@ -13,6 +13,10 @@
     {
       "id": "doll-maya",
       "file": "data/dolls/doll-maya.json"
+    },
+    {
+      "id": "doll-zoe",
+      "file": "data/dolls/doll-zoe.json"
     }
   ]
 }

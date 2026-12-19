@@ -59,10 +59,10 @@
    "z": 130,
    "roi": [
     [
-     0.42,
-     0.225,
-     0.58,
-     0.285
+     0.4,
+     0.205,
+     0.6,
+     0.265
     ]
    ],
    "threshold": 16,
@@ -129,7 +129,7 @@
    "roi": [
     [
      0.0,
-     0.305,
+     0.287,
      1.0,
      0.62
     ]
@@ -145,14 +145,15 @@
    ],
    "thumb_half": null,
    "group": "top",
-   "area": "on the torso and arms"
+   "area": "on the torso and arms",
+   "fill_white": true
   },
   "dress": {
    "z": 400,
    "roi": [
     [
      0.0,
-     0.305,
+     0.287,
      1.0,
      0.9
     ]
@@ -168,7 +169,8 @@
    ],
    "thumb_half": null,
    "group": "dress",
-   "area": "on the torso, hips and legs"
+   "area": "on the torso, hips and legs",
+   "fill_white": true
   },
   "shoes": {
    "z": 500,
@@ -216,16 +218,16 @@
    "z": 700,
    "roi": [
     [
-     0.22,
+     0.2,
      0.14,
-     0.375,
-     0.3
+     0.4,
+     0.28
     ],
     [
-     0.625,
+     0.6,
      0.14,
-     0.78,
-     0.3
+     0.8,
+     0.28
     ]
    ],
    "threshold": 26,
@@ -275,16 +277,22 @@
    "slot": "eyeshadow",
    "id": "eyeshadow-pink",
    "name": "Pink Eyeshadow",
-   "description": "baby-pink pearly eyeshadow with fine glitter on both eyelids"
+   "description": "baby-pink pearly eyeshadow with fine glitter on both eyelids",
+   "paint": {
+    "target": "eyelids",
+    "color": "#F7A8D0",
+    "finish": "shimmer"
+   }
   },
   {
    "slot": "eyeshadow",
    "id": "eyeshadow-lilac",
    "name": "Lilac Eyeshadow",
    "description": "lilac / soft purple eyeshadow with silver glitter on both eyelids",
-   "recolor": {
-    "from": "eyeshadow-pink",
-    "color": "#B08EEA"
+   "paint": {
+    "target": "eyelids",
+    "color": "#B08EEA",
+    "finish": "shimmer"
    }
   },
   {
@@ -292,9 +300,10 @@
    "id": "eyeshadow-blue",
    "name": "Blue Eyeshadow",
    "description": "sky-blue eyeshadow with white sparkles on both eyelids",
-   "recolor": {
-    "from": "eyeshadow-pink",
-    "color": "#66B8FF"
+   "paint": {
+    "target": "eyelids",
+    "color": "#66B8FF",
+    "finish": "shimmer"
    }
   },
   {
@@ -302,9 +311,10 @@
    "id": "eyeshadow-gold",
    "name": "Gold Eyeshadow",
    "description": "sunny gold eyeshadow with fine gold glitter on both eyelids",
-   "recolor": {
-    "from": "eyeshadow-pink",
-    "color": "#F2B93B"
+   "paint": {
+    "target": "eyelids",
+    "color": "#F2B93B",
+    "finish": "shimmer"
    }
   },
   {
@@ -312,25 +322,32 @@
    "id": "eyeshadow-coral",
    "name": "Coral Eyeshadow",
    "description": "coral-orange eyeshadow with peach shimmer on both eyelids",
-   "recolor": {
-    "from": "eyeshadow-pink",
-    "color": "#FF8A6B"
+   "paint": {
+    "target": "eyelids",
+    "color": "#FF8A6B",
+    "finish": "shimmer"
    }
   },
   {
    "slot": "lipstick",
    "id": "lipstick-pink",
    "name": "Pink Lipstick",
-   "description": "bubblegum-pink glossy lipstick"
+   "description": "bubblegum-pink glossy lipstick",
+   "paint": {
+    "target": "lips",
+    "color": "#FF5FA2",
+    "finish": "gloss"
+   }
   },
   {
    "slot": "lipstick",
    "id": "lipstick-red",
    "name": "Red Lipstick",
    "description": "classic cherry-red glossy lipstick",
-   "recolor": {
-    "from": "lipstick-pink",
-    "color": "#D81E3C"
+   "paint": {
+    "target": "lips",
+    "color": "#D81E3C",
+    "finish": "gloss"
    }
   },
   {
@@ -338,9 +355,10 @@
    "id": "lipstick-coral",
    "name": "Coral Lipstick",
    "description": "coral glossy lipstick with tiny sparkles",
-   "recolor": {
-    "from": "lipstick-pink",
-    "color": "#FF6F5E"
+   "paint": {
+    "target": "lips",
+    "color": "#FF6F5E",
+    "finish": "gloss"
    }
   },
   {
@@ -348,9 +366,10 @@
    "id": "lipstick-berry",
    "name": "Berry Lipstick",
    "description": "berry / plum glossy lipstick",
-   "recolor": {
-    "from": "lipstick-pink",
-    "color": "#A02A63"
+   "paint": {
+    "target": "lips",
+    "color": "#A02A63",
+    "finish": "gloss"
    }
   },
   {
@@ -358,25 +377,32 @@
    "id": "lipstick-nude",
    "name": "Nude Lipstick",
    "description": "peach-nude lipstick with a clear shiny gloss and a few gold sparkles",
-   "recolor": {
-    "from": "lipstick-pink",
-    "color": "#E3A38F"
+   "paint": {
+    "target": "lips",
+    "color": "#E3A38F",
+    "finish": "gloss"
    }
   },
   {
    "slot": "nails",
    "id": "nails-pink",
    "name": "Pink Nails",
-   "description": "pastel-pink nail polish on all ten fingernails"
+   "description": "pastel-pink nail polish on all ten fingernails",
+   "paint": {
+    "target": "nails",
+    "color": "#F7A8C8",
+    "finish": "gloss"
+   }
   },
   {
    "slot": "nails",
    "id": "nails-red",
    "name": "Red Nails",
    "description": "cherry-red nail polish on all ten fingernails",
-   "recolor": {
-    "from": "nails-pink",
-    "color": "#D61F3A"
+   "paint": {
+    "target": "nails",
+    "color": "#D61F3A",
+    "finish": "gloss"
    }
   },
   {
@@ -384,9 +410,10 @@
    "id": "nails-lilac",
    "name": "Lilac Nails",
    "description": "lilac nail polish with fine glitter on all ten fingernails",
-   "recolor": {
-    "from": "nails-pink",
-    "color": "#B99AE8"
+   "paint": {
+    "target": "nails",
+    "color": "#B99AE8",
+    "finish": "gloss"
    }
   },
   {
@@ -394,9 +421,10 @@
    "id": "nails-blue",
    "name": "Blue Nails",
    "description": "sky-blue nail polish on all ten fingernails",
-   "recolor": {
-    "from": "nails-pink",
-    "color": "#5DB5F2"
+   "paint": {
+    "target": "nails",
+    "color": "#5DB5F2",
+    "finish": "gloss"
    }
   },
   {
@@ -404,9 +432,10 @@
    "id": "nails-yellow",
    "name": "Yellow Nails",
    "description": "golden-yellow nail polish with tiny white dots on all ten fingernails",
-   "recolor": {
-    "from": "nails-pink",
-    "color": "#F6C83A"
+   "paint": {
+    "target": "nails",
+    "color": "#F6C83A",
+    "finish": "gloss"
    }
   },
   {
